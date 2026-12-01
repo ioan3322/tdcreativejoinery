@@ -1,8 +1,10 @@
 import { redirect, unstable_rethrow } from "next/navigation";
-import { createSupabaseServerAuthClient, hasSupabaseAuthConfig } from "@/lib/supabase/server-auth";
+import { createSupabaseServerAuthClient, hasSupabaseAuthConfig, isAdmin } from "@/lib/supabase/server-auth";
 import AdminProductForm from "@/components/AdminProductForm";
 import AdminProductList from "@/components/AdminProductList";
 import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   if (!hasSupabaseAuthConfig() || !hasSupabaseServerConfig()) {
@@ -12,12 +14,14 @@ export default async function AdminPage() {
   try {
     const auth = await createSupabaseServerAuthClient();
     const authResult = await auth.auth.getUser();
+    if (authResult.error?.name === "AuthSessionMissingError") redirect("/admin/login");
     if (authResult.error) {
       logAdminError("Supabase admin authentication failed", authResult.error);
       return <AdminUnavailable />;
     }
     const user = authResult.data.user;
     if (!user) redirect("/admin/login");
+    if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p></main>;
 
     const { data: products, error } = await getSupabaseServerClient().from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false });
     if (error) {

@@ -1,10 +1,75 @@
+import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { getCatalogProducts } from "@/lib/catalog";
-import Reveal from "@/components/Reveal";
+import { projects } from "@/lib/data";
+import styles from "./shop.module.css";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Magazin de mobilier la comandă", "Explorează catalogul TD Creative Joinery. Descoperă mobilier cu dimensiuni și finisaje adaptate spațiului tău și cere o ofertă pentru proiectul ales.", "/magazin");
 
 export const dynamic = "force-dynamic";
-export default async function Shop() {
+
+export default async function Shop({ searchParams }: { searchParams: Promise<{ categorie?: string | string[] }> }) {
+  const { categorie } = await searchParams;
   const products = await getCatalogProducts();
-  const categories = ["Toate", ...Array.from(new Set(products.map((product) => product.category)))];
-  return <main className="container" style={{ paddingTop: 80 }}><Reveal><p className="eyebrow">Colecția TD</p><h1 style={{ fontSize: 64, margin: "18px 0 60px" }}>Magazin <em className="accent-text">cu caracter.</em></h1><div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 40 }}>{categories.map((category, index) => <button key={category} className={`btn ${index === 0 ? "dark" : ""}`} style={{ padding: "10px 16px" }}>{category}</button>)}</div></Reveal><div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "55px 24px" }}>{products.map((product, index) => <Reveal key={product.id} delay={(index % 3) * 80}><ProductCard product={product} /></Reveal>)}</div></main>;
+  const categoryCounts = new Map<string, number>();
+  for (const product of products) {
+    categoryCounts.set(product.category, (categoryCounts.get(product.category) ?? 0) + 1);
+  }
+  const filters = [...categoryCounts].sort(([first], [second]) => first.localeCompare(second, "ro"));
+  const selected = typeof categorie === "string" && categoryCounts.has(categorie) ? categorie : undefined;
+  const visibleProducts = selected ? products.filter((product) => product.category === selected) : products;
+  const cover = projects[0];
+
+  return (
+    <main>
+      <header className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <div>
+            <p className={styles.kicker}>Colecția TD</p>
+            <h1>Magazin de <em>mobilier.</em></h1>
+            <p>Mobilier realizat la comandă, cu finisaje și dimensiuni adaptate spațiului tău.</p>
+            <a href="#catalog" className={styles.heroLink}>Explorează catalogul <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <img className={styles.heroImage} src={cover.image} alt={cover.title} fetchPriority="high" />
+      </header>
+
+      <section id="catalog" className={`container ${styles.catalog}`} aria-labelledby="titlu-catalog">
+        {filters.length > 0 && (
+          <nav aria-label="Categorii de produse" className={styles.filters}>
+            <p className={styles.filterTitle}>Categorii</p>
+            <Link href="/magazin#catalog" aria-current={selected === undefined ? "page" : undefined}>
+              <span>Toate produsele</span><span>{products.length}</span>
+            </Link>
+            {filters.map(([category, count]) => (
+              <Link key={category} href={{ pathname: "/magazin", query: { categorie: category }, hash: "catalog" }}
+                aria-current={category === selected ? "page" : undefined}>
+                <span>{category}</span><span>{count}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
+
+        <div className={styles.results}>
+          <div className={styles.resultsHeader}>
+            <h2 id="titlu-catalog">{selected ?? "Toate produsele"}</h2>
+            <p>{visibleProducts.length === 1 ? "1 produs" : `${visibleProducts.length} produse`}</p>
+          </div>
+          {visibleProducts.length === 0 ? (
+            <div className={styles.empty}>
+              <p>Momentan nu sunt produse disponibile în catalog.</p>
+              <Link href="/solicita-oferta" className="btn dark">Solicită o ofertă</Link>
+            </div>
+          ) : (
+            <ul className={styles.grid}>
+              {visibleProducts.map((product) => (
+                <li key={product.id}><ProductCard product={product} catalog /></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </main>
+  );
 }

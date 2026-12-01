@@ -1,5 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
+import type { User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+
+export function isAdmin(user: User) {
+  return user.app_metadata.role === "admin";
+}
 
 export function hasSupabaseAuthConfig() {
   return Boolean(
@@ -18,6 +23,7 @@ export async function createSupabaseServerAuthClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: { secure: process.env.APP_ORIGIN?.startsWith("https://") ?? false, sameSite: "lax" },
       cookies: {
         getAll: () => cookieStore.getAll(),
         setAll: (cookiesToSet) => {

@@ -26,4 +26,4 @@ export const projects = [
 ];
 
 export const formatPrice = (price: number) =>
-  new Intl.NumberFormat("ro-RO", { style: "currency", currency: "RON", maximumFractionDigits: 0 }).format(price);
+  new Intl.NumberFormat("ro-RO", { style: "currency", currency: "RON", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(price);

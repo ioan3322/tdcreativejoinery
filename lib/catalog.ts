@@ -1,8 +1,9 @@
-import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
 import type { Product } from "@/lib/data";
 
+const productFields = "slug,name,category,price,image_url,description,tag";
+
 type ProductRow = {
-  id: string;
   slug: string;
   name: string;
   category: string;
@@ -12,14 +13,8 @@ type ProductRow = {
   tag: string | null;
 };
 
-export async function getCatalogProducts(): Promise<Product[]> {
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return [];
-  const { data, error } = await getSupabaseServerClient().from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false });
-  if (error) {
-    console.error("Supabase product catalog read failed:", error.message);
-    return [];
-  }
-  return (data as ProductRow[]).map((product) => ({
+function toProduct(product: ProductRow): Product {
+  return {
     id: product.slug,
     name: product.name,
     category: product.category,
@@ -27,5 +22,26 @@ export async function getCatalogProducts(): Promise<Product[]> {
     image: product.image_url,
     description: product.description,
     tag: product.tag ?? undefined,
-  }));
+  };
+}
+
+export async function getCatalogProducts(): Promise<Product[]> {
+  if (!hasSupabaseServerConfig()) return [];
+  const { data, error } = await getSupabaseServerClient().from("products").select(productFields).order("created_at", { ascending: false });
+  if (error) {
+    console.error("Supabase product catalog read failed:", error.code);
+    return [];
+  }
+  return (data as ProductRow[]).map(toProduct);
+}
+
+export async function getCatalogProduct(slug: string): Promise<Product | null> {
+  if (!hasSupabaseServerConfig()) return null;
+
+  const { data, error } = await getSupabaseServerClient().from("products").select(productFields).eq("slug", slug).maybeSingle();
+  if (error) {
+    console.error("Supabase product read failed:", error.code);
+    throw new Error("Produsul nu a putut fi încărcat.");
+  }
+  return data ? toProduct(data as ProductRow) : null;
 }

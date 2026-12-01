@@ -1,0 +1,94 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 480px;
+  background: #2b3028;
+  color: #faf6ed;
+}
+
+.heroCopy {
+  display: grid;
+  align-content: center;
+  justify-content: end;
+  padding: clamp(52px, 8vw, 108px) clamp(28px, 6vw, 90px) clamp(52px, 8vw, 108px) max(24px, calc((100vw - 1180px) / 2));
+}
+
+.heroCopy > div { max-width: 520px; }
+.kicker, .filterTitle {
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.kicker { margin: 0 0 22px; color: #d3b89e; }
+.hero h1 { margin: 0; font-size: clamp(3rem, 6.7vw, 6.1rem); line-height: .98; }
+.hero h1 em { color: #d3b89e; }
+.heroCopy h1 + p { max-width: 34ch; margin: 26px 0 30px; color: #e0ddcf; font-size: 1rem; line-height: 1.65; }
+.heroLink { display: inline-flex; gap: 14px; align-items: center; padding-bottom: 5px; border-bottom: 1px solid #d3b89e; font-size: .9rem; }
+.heroLink:hover { color: #d3b89e; }
+.heroImage { display: block; min-width: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+
+.catalog {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 70px);
+  padding-top: 68px;
+  scroll-margin-top: 92px;
+}
+
+.filters { position: sticky; top: 100px; }
+.filterTitle { color: #6d655a; margin: 0 0 18px; }
+.filters a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-size: .88rem;
+}
+
+.filters a:hover { background: #ede7dd; }
+.filters a[aria-current="page"] { color: #faf6ed; background: #2b3028; }
+.results { min-width: 0; }
+.catalog > .results:only-child { grid-column: 1 / -1; }
+.resultsHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.resultsHeader h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; overflow-wrap: anywhere; }
+.resultsHeader p { margin: 0; color: #6d655a; font-size: .86rem; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; list-style: none; padding: 0; margin: 0; }
+.grid li { min-width: 0; }
+.empty { padding: clamp(24px, 5vw, 48px); background: #eae5da; }
+.empty p { margin: 0 0 20px; }
+
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .heroCopy { justify-content: start; padding: 48px 24px; }
+  .heroImage { height: clamp(195px, 47vw, 340px); }
+  .catalog { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; position: static; }
+  .filterTitle { width: 100%; margin-bottom: 4px; }
+  .filters a { padding: 8px 10px; border: 1px solid var(--line); }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+}
+.grid :global(.catalog-card) { display: flex; flex-direction: column; height: 100%; background: #faf7f0; border: 1px solid var(--line); }
+.grid :global(.catalog-card-image) { display: block; overflow: hidden; aspect-ratio: 5 / 4; background: #e8e2d9; }
+.grid :global(.catalog-card-image img) { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.grid :global(.catalog-card-image:hover img) { transform: scale(1.035); }
+.grid :global(.catalog-card-body) { display: flex; flex-direction: column; flex: 1; padding: 18px; }
+.grid :global(.catalog-card-category) { margin: 0 0 7px; color: #675e51; font-size: .73rem; }
+.grid :global(.catalog-card h3) { margin: 0 0 18px; font-size: 1.3rem; line-height: 1.2; overflow-wrap: anywhere; }
+.grid :global(.catalog-card h3 a:hover) { text-decoration: underline; text-underline-offset: 3px; }
+.grid :global(.catalog-card-actions) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 13px; border-top: 1px solid var(--line); font-size: .85rem; }
+.grid :global(.catalog-card-actions .btn) { padding: 10px 12px; letter-spacing: 0; text-transform: none; }
+.grid :global(.catalog-card-details) { text-decoration: underline; text-underline-offset: 3px; }
