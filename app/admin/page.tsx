@@ -1,5 +1,7 @@
 import { redirect, unstable_rethrow } from "next/navigation";
 import { createSupabaseServerAuthClient, hasSupabaseAuthConfig, isAdmin } from "@/lib/supabase/server-auth";
+import AdminPortfolioForm from "@/components/AdminPortfolioForm";
+import { getPortfolioProjects } from "@/lib/portfolio-server";
 import AdminProductForm from "@/components/AdminProductForm";
 import AdminProductList from "@/components/AdminProductList";
 import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
@@ -23,12 +25,45 @@ export default async function AdminPage() {
     if (!user) redirect("/admin/login");
     if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p></main>;
 
-    const { data: products, error } = await getSupabaseServerClient().from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false });
-    if (error) {
-      console.error("Supabase admin product list failed:", error.message);
-      return <AdminUnavailable />;
-    }
-    return <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}><p className="eyebrow">Administrare produse</p><h1>Gestionează magazinul</h1><p style={{ color: "#6e675e", lineHeight: 1.7 }}>Adaugă, editează sau elimină produsele din catalog.</p><AdminProductForm /><AdminProductList products={products ?? []} /></main>;
+    const [portfolio, { data: products, error }] = await Promise.all([
+      getPortfolioProjects(),
+      getSupabaseServerClient().from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false }),
+    ]);
+    if (error) console.error("Supabase admin product list failed:", error.code);
+
+    return (
+      <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}>
+        <h1>Administrare</h1>
+        <nav aria-label="Secțiuni de administrare" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <a className="btn" href="#produse">Produse</a>
+          <a className="btn" href="#proiecte">Portofoliu</a>
+        </nav>
+        <section id="produse" style={{ marginTop: 55, scrollMarginTop: 95 }}>
+          <h2>Gestionează magazinul</h2>
+          {error ? <p>Catalogul de produse nu este disponibil momentan.</p> : (
+            <>
+              <AdminProductForm />
+              <AdminProductList products={products ?? []} />
+            </>
+          )}
+        </section>
+        <section id="proiecte" style={{ marginTop: 70, scrollMarginTop: 95 }}>
+          <h2>Proiecte de portofoliu</h2>
+          {portfolio === null ? <p>Portofoliul nu este disponibil. Verifică dacă migrarea Supabase pentru proiecte a fost aplicată.</p> : (
+            <>
+              <h3>Proiect nou</h3>
+              <AdminPortfolioForm />
+              {portfolio.map((project) => (
+                <details key={project.id} style={{ margin: "16px 0", border: "1px solid var(--line)", padding: 16 }}>
+                  <summary style={{ cursor: "pointer" }}>{project.title} — Editează proiectul</summary>
+                  <AdminPortfolioForm key={project.updated_at} project={project} />
+                </details>
+              ))}
+            </>
+          )}
+        </section>
+      </main>
+    );
   } catch (error) {
     unstable_rethrow(error);
     logAdminError("Admin page render failed", error);

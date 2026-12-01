@@ -1,7 +1,58 @@
 import Link from "next/link";
+import EditorialImage from "@/components/EditorialImage";
 import Reveal from "@/components/Reveal";
+import { projects } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { getPortfolioProjects } from "@/lib/portfolio-server";
+import styles from "./about.module.css";
 
 export const metadata = pageMetadata("Despre atelierul de mobilier", "Află cum proiectează și realizează TD Creative Joinery mobilier personalizat, de la alegerea materialelor și a finisajelor până la piesa finală.", "/despre-noi");
 
-export default function About() { return <main><Reveal><section className="container" style={{ padding: "100px 0 90px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}><div><p className="eyebrow">Despre atelier</p><h1 style={{ fontSize: 70, lineHeight: 1.02 }}>Lucruri bine făcute, pentru <em>case bine locuite.</em></h1></div><div><p style={{ color: "#6e675e", lineHeight: 1.9, fontSize: 17 }}>TD Creative Joinery este un atelier de mobilier personalizat construit în jurul unei idei simple: obiectele din jurul nostru ar trebui să ne facă viața mai clară, mai confortabilă și mai frumoasă.</p><p style={{ color: "#6e675e", lineHeight: 1.9, fontSize: 17 }}>Lucrăm cu lemn, furnir, texturi și proporții. Dar, mai ales, lucrăm cu întrebări: cum folosești spațiul, ce vrei să păstrezi și cum vrei să te simți în el.</p></div></section></Reveal><section className="section-wash" style={{ padding: "100px 0" }}><div className="container" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 70 }}><Reveal><div className="image-hover" style={{ background: "url(https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1200&q=85) center/cover", minHeight: 500 }} /></Reveal><Reveal delay={120}><div style={{ alignSelf: "center" }}><p className="eyebrow">Procesul nostru</p><h2 style={{ fontSize: 48 }}>De la schiță la piesa care <em>rămâne.</em></h2><p style={{ color: "#6e675e", lineHeight: 1.8 }}>Începem cu o discuție și terminăm cu un obiect care aparține locului său. Toate detaliile sunt documentate, aprobate și construite cu răbdare.</p><Link className="btn dark" href="/contact">Hai să vorbim</Link></div></Reveal></div></section></main>; }
+const steps = [
+  { title: "Măsurăm", text: "Înțelegem camera, circulația și lucrurile care au nevoie de un loc al lor." },
+  { title: "Desenăm", text: "Fixăm proporțiile și discutăm materialele, finisajele și fiecare detaliu." },
+  { title: "Montăm", text: "Realizăm piesele, potrivim finisajele și le montăm în spațiul lor." },
+];
+
+export default async function About() {
+  const portfolio = await getPortfolioProjects({ limit: 6, onlyPhotographed: true });
+  const featured = portfolio?.[0];
+  const film = portfolio?.find((project) => project.videoUrl);
+  return (
+    <main className="container page-space">
+      <section className={`editorial-split ${styles.intro}`}>
+        <div>
+          <p className="eyebrow">Despre atelier</p>
+          <h1 className="page-title">Lucrăm pentru <em>spațiul tău.</em></h1>
+          <p className="body-lead">TD Creative Joinery proiectează și realizează mobilier personalizat pentru locuințe și spații comerciale. Lucrăm cu lemn, furnir și finisaje alese în funcție de felul în care va fi folosită fiecare piesă.</p>
+          <Link className="text-link" href="/portofoliu">Explorează portofoliul <span aria-hidden="true">→</span></Link>
+        </div>
+        <figure className={styles.image}>
+          <EditorialImage src={featured?.photos[0]?.url ?? projects[2].image} alt={featured?.title ?? "Detaliu de interior și mobilier"} priority sizes="(max-width: 760px) 94vw, 46vw" />
+          <figcaption>{featured?.title ?? "Materiale și proporții"}</figcaption>
+        </figure>
+      </section>
+
+      {film?.videoUrl && (
+        <section className={styles.film} aria-labelledby="film-title">
+          <div>
+            <p className="eyebrow">Dintr-un proiect recent</p>
+            <h2 id="film-title">Lucrurile bune se văd <em>de aproape.</em></h2>
+            <p>Un cadru real din proiectul „{film.title}”.</p>
+          </div>
+          <video controls playsInline preload="none" poster={film.photos[0]?.url} aria-label={`Film de prezentare — ${film.title}`}><source src={film.videoUrl} /></video>
+        </section>
+      )}
+
+      <section className={styles.process}>
+        <Reveal>
+          <h2>Măsurăm. Desenăm. <em>Montăm.</em></h2>
+          <ol>
+            {steps.map((step, index) => <li key={step.title}><span>0{index + 1} / 03</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+          </ol>
+          <Link className="btn dark" href="/solicita-oferta">Discută proiectul <span aria-hidden="true">↗</span></Link>
+        </Reveal>
+      </section>
+    </main>
+  );
+}

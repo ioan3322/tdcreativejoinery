@@ -25,9 +25,10 @@ function toProduct(product: ProductRow): Product {
   };
 }
 
-export async function getCatalogProducts(): Promise<Product[]> {
+export async function getCatalogProducts(limit?: number): Promise<Product[]> {
   if (!hasSupabaseServerConfig()) return [];
-  const { data, error } = await getSupabaseServerClient().from("products").select(productFields).order("created_at", { ascending: false });
+  const query = getSupabaseServerClient().from("products").select(productFields).order("created_at", { ascending: false });
+  const { data, error } = await (limit === undefined ? query : query.limit(limit));
   if (error) {
     console.error("Supabase product catalog read failed:", error.code);
     return [];

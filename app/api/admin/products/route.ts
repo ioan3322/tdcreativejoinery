@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { BodyTooLargeError, readLimitedBody } from "@/lib/request-body";
-import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
-import { createSupabaseServerAuthClient, hasSupabaseAuthConfig, isAdmin } from "@/lib/supabase/server-auth";
+import type { getSupabaseServerClient } from "@/lib/supabase/server";
+import { authorizeAdminRequest } from "@/lib/admin-request";
 
 export const runtime = "nodejs";
 const productsBucket = "Produse";
@@ -10,20 +10,6 @@ const invalidProduct = "Datele produsului sau imaginea nu sunt valide.";
 
 function failure(error: string, status: number) {
   return NextResponse.json({ error }, { status });
-}
-
-async function authorize(request: Request) {
-  const requestUrl = new URL(request.url);
-  const localOrigin = ["localhost", "127.0.0.1", "[::1]"].includes(requestUrl.hostname) ? requestUrl.origin : undefined;
-  const expectedOrigin = process.env.APP_ORIGIN || (process.env.NODE_ENV !== "production" ? localOrigin : undefined);
-  if (!expectedOrigin || request.headers.get("origin") !== expectedOrigin) return failure("Originea cererii nu este permisă.", 403);
-  if (!hasSupabaseAuthConfig() || !hasSupabaseServerConfig()) return failure("Administrarea nu este disponibilă momentan.", 503);
-
-  const auth = await createSupabaseServerAuthClient();
-  const { data: { user }, error } = await auth.auth.getUser();
-  if (error || !user) return failure("Autentificare necesară.", 401);
-  if (!isAdmin(user)) return failure("Acces restricționat.", 403);
-  return getSupabaseServerClient();
 }
 
 async function parseForm(request: Request) {
@@ -108,7 +94,7 @@ async function removeImage(supabase: ServerClient, path: string | null) {
 }
 
 export async function POST(request: Request) {
-  const supabase = await authorize(request);
+  const supabase = await authorizeAdminRequest(request);
   if (supabase instanceof Response) return supabase;
   const form = await parseForm(request);
   if (form instanceof Response) return form;
@@ -127,7 +113,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const supabase = await authorize(request);
+  const supabase = await authorizeAdminRequest(request);
   if (supabase instanceof Response) return supabase;
   const id = getProductId(request);
   if (!id) return failure(invalidProduct, 400);
@@ -156,7 +142,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const supabase = await authorize(request);
+  const supabase = await authorizeAdminRequest(request);
   if (supabase instanceof Response) return supabase;
   const id = getProductId(request);
   if (!id) return failure("Produsul nu a fost specificat corect.", 400);

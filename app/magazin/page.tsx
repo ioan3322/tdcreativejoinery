@@ -1,6 +1,8 @@
 import Link from "next/link";
+import EditorialImage from "@/components/EditorialImage";
 import ProductCard from "@/components/ProductCard";
 import { getCatalogProducts } from "@/lib/catalog";
+import { getPortfolioProjects } from "@/lib/portfolio-server";
 import { projects } from "@/lib/data";
 import styles from "./shop.module.css";
 import { pageMetadata } from "@/lib/seo";
@@ -11,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Shop({ searchParams }: { searchParams: Promise<{ categorie?: string | string[] }> }) {
   const { categorie } = await searchParams;
-  const products = await getCatalogProducts();
+  const [products, portfolio] = await Promise.all([getCatalogProducts(), getPortfolioProjects({ limit: 1, onlyPhotographed: true })]);
   const categoryCounts = new Map<string, number>();
   for (const product of products) {
     categoryCounts.set(product.category, (categoryCounts.get(product.category) ?? 0) + 1);
@@ -19,7 +21,8 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
   const filters = [...categoryCounts].sort(([first], [second]) => first.localeCompare(second, "ro"));
   const selected = typeof categorie === "string" && categoryCounts.has(categorie) ? categorie : undefined;
   const visibleProducts = selected ? products.filter((product) => product.category === selected) : products;
-  const cover = projects[0];
+  const cover = portfolio?.[0];
+  const coverImage = cover?.photos[0]?.url ?? projects[0].image;
 
   return (
     <main>
@@ -32,7 +35,8 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
             <a href="#catalog" className={styles.heroLink}>Explorează catalogul <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <img className={styles.heroImage} src={cover.image} alt={cover.title} fetchPriority="high" />
+        <EditorialImage className={styles.heroImage} src={coverImage} alt={cover?.title ?? "Mobilier realizat la comandă"} priority sizes="(max-width: 760px) 100vw, 50vw" />
+        {cover && <span className={styles.heroCaption}>Proiect realizat · {cover.title}</span>}
       </header>
 
       <section id="catalog" className={`container ${styles.catalog}`} aria-labelledby="titlu-catalog">

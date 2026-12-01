@@ -1,30 +1,134 @@
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
-import { projects } from "@/lib/data";
-import { getCatalogProducts } from "@/lib/catalog";
-import Reveal from "@/components/Reveal";
+import Image from "next/image";
+import EditorialImage from "@/components/EditorialImage";
+import HomeMotion from "@/components/HomeMotion";
 import JsonLd from "@/components/JsonLd";
+import { projects } from "@/lib/data";
+import { getPortfolioProjects } from "@/lib/portfolio-server";
+import { portfolioCategories } from "@/lib/portfolio";
+import { contactInfo } from "@/lib/contact";
 import { homeDescription, homeTitle, pageMetadata, siteName, siteUrl } from "@/lib/seo";
+import styles from "./home.module.css";
 
-export const metadata = {
-  ...pageMetadata("Mobilier la comandă", homeDescription, "/"),
-  title: { absolute: homeTitle },
-};
-
+export const metadata = { ...pageMetadata("Mobilier la comandă", homeDescription, "/"), title: { absolute: homeTitle } };
 export const dynamic = "force-dynamic";
 
+const services = [
+  { title: "Bucătării", label: "Fronturi, insule și depozitare", category: "bucatarii" },
+  { title: "Dormitoare", label: "Mobilier integrat și piese la comandă", category: "dormitoare" },
+  { title: "Dressinguri", label: "Depozitare adaptată spațiului", category: "dressinguri" },
+  { title: "Spații comerciale", label: "Mobilier pentru magazine și birouri", category: "spatii-comerciale" },
+];
+
 export default async function Home() {
-  const products = await getCatalogProducts();
-  return <main><JsonLd data={{
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: siteName, inLanguage: "ro", publisher: { "@id": `${siteUrl}/#organization` } },
-      { "@type": "Organization", "@id": `${siteUrl}/#organization`, url: siteUrl, name: siteName, email: "hello@tdcreativejoinery.ro" },
-    ],
-  }} /><section className="home-hero"><div className="container hero-copy" style={{ gridColumn: "1", alignSelf: "center", paddingTop: 70, paddingBottom: 70 }}><p className="eyebrow">Atelier de mobilier personalizat</p><h1 style={{ fontSize: "clamp(3.4rem, 7vw, 6.8rem)", lineHeight: .98, margin: "26px 0" }}>Mobilier creat<br /><em>pentru spațiul tău.</em></h1><p style={{ maxWidth: 420, color: "#6e675e", lineHeight: 1.7 }}>Proiectăm și realizăm mobilier personalizat, îmbinând designul contemporan cu atenția pentru fiecare detaliu.</p><div style={{ display: "flex", gap: 12, marginTop: 34, flexWrap: "wrap" }}><Link className="btn dark" href="/magazin">Descoperă colecția</Link><Link className="btn" href="/contact">Solicită o ofertă</Link></div></div><div className="hero-image"><img src={projects[0].image} alt="Bucătărie luminoasă cu mobilier în tonuri naturale" fetchPriority="high" /></div></section>
-    <Reveal><section className="container" style={{ paddingTop: 110 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", marginBottom: 35 }}><div><p className="eyebrow">Portofoliu selectat</p><h2 style={{ fontSize: 42, margin: "12px 0 0" }}>Spații <em>cu personalitate.</em></h2></div><Link className="btn" href="/portofoliu">Vezi toate proiectele</Link></div><div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr 1fr", gap: 16 }}>{projects.map((project, index) => <Link className="project-card" key={project.title} href="/portofoliu" style={{ display: "block" }}><div className="image-hover" style={{ height: index === 0 ? 470 : 360, background: `url(${project.image}) center/cover` }} /><p style={{ margin: "14px 0 4px", fontSize: 15 }}>{project.title}</p><p style={{ margin: 0, color: "#81786d", fontSize: 12 }}>{project.category}</p></Link>)}</div></section></Reveal>
-    <Reveal delay={100}><section className="container" style={{ padding: "130px 0" }}><div style={{ maxWidth: 620 }}><p className="eyebrow">De ce mobilier la comandă?</p><h2 style={{ fontSize: 45, lineHeight: 1.1 }}>Frumos este atunci când se potrivește <em>perfect.</em></h2><p style={{ color: "#6e675e", lineHeight: 1.8 }}>Fiecare locuință are ritmul și nevoile ei. De aceea pornim de la spațiul tău, de la felul în care îl folosești și de la materialele care te inspiră.</p></div><div className="line" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 30, paddingTop: 25, marginTop: 50 }}><div><b className="accent-text">01</b><h3>Ascultăm</h3><p style={{ color: "#6e675e", lineHeight: 1.6 }}>Înțelegem nevoile și atmosfera pe care vrei să o creezi.</p></div><div><b className="accent-text">02</b><h3>Proiectăm</h3><p style={{ color: "#6e675e", lineHeight: 1.6 }}>Transformăm ideile în soluții clare, cu proporții și materiale potrivite.</p></div><div><b className="accent-text">03</b><h3>Construim</h3><p style={{ color: "#6e675e", lineHeight: 1.6 }}>Realizăm fiecare piesă cu grijă, în atelierul nostru.</p></div></div></section></Reveal>
-    {products.length > 0 && <section className="section-wash" style={{ padding: "80px 0" }}><div className="container"><Reveal><div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", marginBottom: 30 }}><div><p className="eyebrow">Din magazin</p><h2 style={{ fontSize: 42, margin: "12px 0 0" }}>Piese <em>cu caracter.</em></h2></div><Link className="btn" href="/magazin">Vezi magazinul</Link></div></Reveal><div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }}>{products.slice(0, 4).map((product) => <ProductCard key={product.id} product={product} />)}</div></div></section>}
-    <Reveal><section className="container" style={{ padding: "120px 0", textAlign: "center" }}><p className="eyebrow">Începem cu o conversație</p><h2 style={{ fontSize: 52, maxWidth: 700, margin: "20px auto 30px" }}>Ai un spațiu care așteaptă să <em>prindă formă?</em></h2><Link className="btn dark" href="/contact">Solicită o ofertă personalizată</Link></section></Reveal>
-  </main>;
+  const portfolio = await getPortfolioProjects({ limit: 3, onlyPhotographed: true });
+  const actual = portfolio?.filter((project) => project.photos[0]) ?? [];
+  const selected = (actual.length ? actual.map((project) => ({
+    title: project.title,
+    label: portfolioCategories.find((category) => category.id === project.category)?.label ?? project.category,
+    category: project.category,
+    image: project.photos[0].url,
+    video: project.videoUrl,
+  })) : projects.slice(0, 3).map((project) => ({
+    title: project.title,
+    label: project.category,
+    category: portfolioCategories.find((category) => category.example === project.category)?.id,
+    image: project.image,
+    video: null,
+  })));
+  const mainImage = selected[0];
+
+  return (
+    <main data-home-root>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: siteName, inLanguage: "ro", publisher: { "@id": `${siteUrl}/#organization` } },
+          {
+            "@type": "Organization",
+            "@id": `${siteUrl}/#organization`,
+            url: siteUrl,
+            name: siteName,
+            email: contactInfo.email,
+            telephone: contactInfo.telephone,
+            geo: { "@type": "GeoCoordinates", latitude: contactInfo.location.latitude, longitude: contactInfo.location.longitude },
+          },
+        ],
+      }} />
+
+      <section className={styles.hero} data-home-hero>
+        <div className={styles.heroCopy}>
+          <div className={styles.heroCopyInner}>
+            <p className="eyebrow" data-home-intro>Atelier de mobilier la comandă · România</p>
+            <h1 data-home-intro>Mobilier făcut <em>pentru viața ta.</em></h1>
+            <p data-home-intro>Proiectat pentru spațiul tău. Lucrat cu grijă, de la idee până la montaj.</p>
+            <div className={styles.heroActions} data-home-intro>
+              <Link className="btn dark" href="/solicita-oferta">Cere o ofertă <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href="/portofoliu">Vezi lucrările <span aria-hidden="true">→</span></Link>
+            </div>
+            <p className={styles.heroMeta}>Proiectare <span>·</span> Producție <span>·</span> Montaj</p>
+          </div>
+        </div>
+        <figure className={styles.heroVisual}>
+          <div className={styles.heroMedia} data-home-hero-media>
+            {mainImage.video ? <video controls playsInline preload="none" poster={mainImage.image} aria-label={`Film de prezentare — ${mainImage.title}`}><source src={mainImage.video} /></video> :
+              <EditorialImage src={mainImage.image} alt={mainImage.title} priority sizes="(max-width: 760px) 100vw, 56vw" />}
+          </div>
+          <figcaption><span>Proiect realizat</span>{mainImage.title}</figcaption>
+        </figure>
+      </section>
+
+      <section className={`container ${styles.services}`} aria-labelledby="servicii" data-home-services>
+        <div className={styles.sectionHeading}>
+          <div><p className="eyebrow">Mobilier la comandă</p><h2 id="servicii">Pentru fiecare <em>spațiu.</em></h2></div>
+          <Link href="/portofoliu" className="text-link">Toate lucrările <span aria-hidden="true">→</span></Link>
+        </div>
+        <ul className={styles.serviceList}>
+          {services.map(({ title, label, category }, index) => (
+            <li key={category}>
+              <Link data-home-service href={{ pathname: "/portofoliu", query: { categorie: category }, hash: "galerie" }}>
+                <span className={styles.serviceIndex}>0{index + 1}</span><strong>{title}</strong><span className={styles.serviceLabel}>{label}</span><span className={styles.serviceArrow} aria-hidden="true">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.selection} data-home-selection>
+        <div className="container">
+          <div className={styles.sectionHeading}>
+            <div><p className="eyebrow">Din portofoliu</p><h2>Lucrări <em>recente.</em></h2></div>
+            <Link className="text-link" href="/portofoliu">Explorează portofoliul <span aria-hidden="true">→</span></Link>
+          </div>
+          <ul className={styles.selectionGrid}>
+            {selected.map((project) => (
+              <li key={project.title}>
+                <Link className={styles.project} data-home-project href={{ pathname: "/portofoliu", query: { categorie: project.category }, hash: "galerie" }}>
+                  <div className={styles.projectImage}>
+                    <EditorialImage src={project.image} alt={project.title} sizes="(max-width: 760px) 92vw, 31vw" />
+                  </div>
+                  <div className={styles.projectText}><p>{project.label}</p><h3>{project.title}</h3><span aria-hidden="true">↗</span></div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={`container ${styles.contactSection}`} data-home-contact>
+        <div className={styles.contactInner}>
+          <div className={styles.contactLead}><p className="eyebrow">Următorul pas</p><h2>Ai un proiect <em>în minte?</em></h2></div>
+          <div className={styles.contactAside}>
+            <Image className={styles.contactLogo} src="/brand/td-creative-joinery.png" alt="Sigla TD Creative Joinery, înființat în 2025" width={1956} height={2560} sizes="92px" loading="lazy" />
+            <Link className="btn" href="/solicita-oferta">Hai să vorbim <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className={styles.contactDetails}>
+            <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
+            <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>
+          </div>
+        </div>
+      </section>
+      <HomeMotion />
+    </main>
+  );
 }
