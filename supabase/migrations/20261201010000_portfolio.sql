@@ -22,7 +22,7 @@ on conflict (id) do update set public = true, file_size_limit = 491520, allowed_
 
 insert into public.portfolio_projects (id, title, category, description, example_image_url)
 values
-  ('afa8c235-2969-42a4-8902-6880a05ecd3c', 'Casa cu lumină', 'bucatarii', 'Bucătărie calmă, desenată în jurul luminii naturale.', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85'),
+  ('afa8c235-2969-42a4-8902-6880a05ecd3c', 'Casa cu lumină', 'bucatarii', 'Bucătărie calmă, proiectată în jurul luminii naturale.', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85'),
   ('b8a9936a-a12a-4979-92af-7c074990d872', 'Apartament 48', 'livinguri', 'Depozitare integrată și proporții care lasă spațiul să respire.', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85'),
   ('d1b14efe-26d9-4aec-a68f-fe208ac0dcc8', 'Dressing Atelier', 'dressinguri', 'Fiecare obiect își găsește locul într-o compoziție clară.', 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=85')
 on conflict (id) do nothing;

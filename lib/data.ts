@@ -20,7 +20,7 @@ export const products: Product[] = [
 export const categories = ["Toate", "Mese", "Scaune", "Comode", "Rafturi", "Living"];
 
 export const projects = [
-  { title: "Casa cu lumină", category: "Bucătărie", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85", text: "Bucătărie calmă, desenată în jurul luminii naturale." },
+  { title: "Casa cu lumină", category: "Bucătărie", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85", text: "Bucătărie calmă, proiectată în jurul luminii naturale." },
   { title: "Apartament 48", category: "Living", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85", text: "Depozitare integrată și proporții care lasă spațiul să respire." },
   { title: "Dressing Atelier", category: "Dressing", image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=85", text: "Fiecare obiect își găsește locul într-o compoziție clară." }
 ];

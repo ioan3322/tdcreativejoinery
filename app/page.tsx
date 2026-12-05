@@ -46,7 +46,7 @@ export default async function Home() {
       <section className={`container ${styles.intro}`}>
         <p className="eyebrow">TD Creative Joinery</p>
         <div>
-          <h2>Mobilier desenat în jurul spațiului tău.</h2>
+          <h2>Mobilier proiectat în jurul spațiului tău.</h2>
           <p>Proiectăm, producem și montăm mobilier la comandă pentru locuințe și spații comerciale. Pornim de la măsurători și de la felul în care folosești încăperea.</p>
           <Link className="text-link" href="/servicii">Descoperă serviciile</Link>
         </div>
