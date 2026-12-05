@@ -39,6 +39,8 @@ export default function QuoteForm() {
         </select>
       </label>
       <label>Detalii despre proiect<textarea name="message" required minLength={10} maxLength={5000} rows={5} /></label>
+      {/* Honeypot: hidden from people, bots that fill it are dropped by the API. */}
+      <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
       {error && <p role="alert" style={{ color: "#a33d2f", margin: 0 }}>{error}</p>}
       <button className="btn dark" type="submit" disabled={submitting}>{submitting ? "Se trimite…" : "Trimite solicitarea"}</button>
     </form>
