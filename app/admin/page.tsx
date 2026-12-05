@@ -4,6 +4,7 @@ import AdminPortfolioForm from "@/components/AdminPortfolioForm";
 import { getPortfolioProjects } from "@/lib/portfolio-server";
 import AdminProductForm from "@/components/AdminProductForm";
 import AdminProductList from "@/components/AdminProductList";
+import AdminLogoutButton from "@/components/AdminLogoutButton";
 import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function AdminPage() {
     }
     const user = authResult.data.user;
     if (!user) redirect("/admin/login");
-    if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p></main>;
+    if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p><AdminLogoutButton /></main>;
 
     const [portfolio, { data: products, error }] = await Promise.all([
       getPortfolioProjects(),
@@ -33,7 +34,10 @@ export default async function AdminPage() {
 
     return (
       <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}>
-        <h1>Administrare</h1>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <h1>Administrare</h1>
+          <AdminLogoutButton />
+        </div>
         <nav aria-label="Secțiuni de administrare" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <a className="btn" href="#produse">Produse</a>
           <a className="btn" href="#proiecte">Portofoliu</a>
