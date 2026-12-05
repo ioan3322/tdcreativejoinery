@@ -6,6 +6,7 @@ import { formatPrice } from "@/lib/data";
 import { getCatalogProduct } from "@/lib/catalog";
 import { pageMetadata, productPath, siteName, siteUrl } from "@/lib/seo";
 import AddToCartButton from "@/components/AddToCartButton";
+import EditorialImage from "@/components/EditorialImage";
 import JsonLd from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   ];
 
   return (
-    <main className="container" style={{ padding: "80px 0" }}>
+    <main className="container page-space">
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
@@ -68,12 +69,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <span aria-current="page">{product.name}</span>
       </nav>
       <div className="product-detail">
-        <div className="image-hover" style={{ background: "#e8e2d9" }}>
-          <img src={product.image} alt={product.name} fetchPriority="high" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover" }} />
+        <div className="product-detail-image">
+          <EditorialImage src={product.image} alt={product.name} priority sizes="(max-width: 760px) 94vw, 46vw" />
         </div>
         <div style={{ alignSelf: "center" }}>
           <p className="eyebrow">{product.category}</p>
-          <h1 style={{ fontSize: "clamp(2.8rem, 6vw, 5rem)", lineHeight: 1.05 }}>{product.name}</h1>
+          <h1 className="product-title">{product.name}</h1>
           <p style={{ color: "#6e675e", lineHeight: 1.8 }}>{product.description}</p>
           {product.price !== null ? (
             <>

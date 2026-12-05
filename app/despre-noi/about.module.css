@@ -1,34 +1,31 @@
-.intro { align-items: center; }
-.intro > div { max-width: 600px; }
-.intro h1 { max-width: 11ch; }
-.intro .body-lead { max-width: 50ch; }
-.intro a { margin-top: 16px; }
-.image { position: relative; margin: 0; background: #d3ccbd; }
-.image img { display: block; width: 100%; aspect-ratio: 1.03 / 1; object-fit: cover; background: var(--mist); }
-.image figcaption { position: absolute; inset: auto 13px 13px auto; padding: 8px 11px; color: var(--paper); background: #252b25; font-size: .68rem; font-weight: 700; }
-
-.process { margin: clamp(70px, 11vw, 150px) calc(var(--gutter) * -1) 0; padding: clamp(50px, 7vw, 96px) max(var(--gutter), calc((100vw - var(--page-width)) / 2)); color: #f3efe4; background: #252b25; }
-.process h2 { margin: 0 0 31px; font-size: clamp(2.7rem, 5.7vw, 5.7rem); line-height: .96; }
-.process h2 em { color: #d2b88b; }
-.process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 32px; padding: 0; list-style: none; }
-.process li { position: relative; display: flex; min-height: 215px; flex-direction: column; padding: 18px 22px 18px 0; border-top: 1px solid #67675c; border-right: 1px solid #53574c; }
-.process li + li { padding-left: 22px; }
-.process li:last-child { border-right: 0; }
-.process li > span { color: #d8c5a1; font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
-.process li h3 { margin: auto 0 9px; font-size: clamp(1.7rem, 2.7vw, 2.7rem); line-height: .98; }
-.process li p { margin: 0; max-width: 34ch; color: #d0cfc5; font-size: .82rem; line-height: 1.65; }
-.process .btn { color: var(--ink); background: #e4d7bf; border-color: #e4d7bf; }
-.process .btn:hover { color: #fff; background: #8a5434; border-color: #8a5434; }
-
-.film { display: grid; grid-template-columns: minmax(250px, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: clamp(55px, 8vw, 98px); }
-.film h2 { margin: 10px 0; font-size: clamp(2.4rem, 4vw, 4.1rem); line-height: .98; }
-.film > div > p:last-child { color: var(--muted); line-height: 1.7; }
-.film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #252b25; object-fit: cover; }
-
+.intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: end; gap: clamp(24px, 6vw, 94px); }
+.intro h1 { max-width: 10ch; font-size: clamp(3.25rem, 6.6vw, 7.2rem); }
+.intro a { margin-top: 21px; }
+.image { margin: 0; }
+.image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mist); }
+.image figcaption { padding-top: 12px; color: var(--muted); font-size: .78rem; }
+.process { margin-top: clamp(68px, 11vw, 160px); padding-top: 24px; border-top: 1px solid var(--line); }
+.process h2, .film h2 { margin: 0 0 30px; font-size: clamp(2.55rem, 6vw, 6.3rem); line-height: .96; }
+.process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 55px); list-style: none; padding: 0; margin: 0 0 34px; }
+.process li { border-top: 1px solid var(--line); padding-block: 18px; }
+.process li span { color: var(--clay); font-size: .76rem; font-weight: 700; }
+.process li h3 { margin: 30px 0 8px; font-size: clamp(2rem, 3.6vw, 3.6rem); line-height: 1; }
+.process li p, .film p { max-width: 44ch; color: var(--muted); line-height: 1.65; }
+.film { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 30px; align-items: end; margin-top: clamp(55px, 9vw, 120px); }
+.film h2 { font-size: clamp(2.3rem, 4vw, 4.5rem); margin-block: 12px; }
+.film video { display: block; width: 100%; max-height: 65svh; background: var(--ink); grid-column: 1; grid-row: 1; }
 @media (max-width: 760px) {
-  .process ol { grid-template-columns: 1fr; }
-  .process li, .process li + li { min-height: 165px; padding: 18px 0; border-right: 0; border-bottom: 1px solid #53574c; }
-  .process li h3 { margin-top: 35px; }
-  .process li p { max-width: 50ch; }
-  .film { grid-template-columns: 1fr; }
+  .intro, .process ol, .film { grid-template-columns: 1fr; }
+  .film video { grid-row: auto; }
+  .process li h3 { margin-top: 15px; }
+}
+
+@media (min-width: 1536px) {
+  .intro { gap: 62px; }
+  .intro h1 { font-size: 5.2rem; }
+  .process { margin-top: 100px; }
+  .process h2 { font-size: 4.65rem; }
+  .process li h3 { font-size: 2.75rem; }
+  .film { margin-top: 76px; }
+  .film h2 { font-size: 3.45rem; }
 }

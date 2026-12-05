@@ -15,87 +15,48 @@ export default async function Portfolio({ searchParams }: { searchParams: Promis
   const { categorie } = await searchParams;
   const selected = portfolioCategories.find((category) => category.id === categorie);
   const stored = await getPortfolioProjects();
-  const portfolio = (stored ?? []).filter((project) => project.photos.length > 0);
-  const visibleProjects = selected ? portfolio.filter((project) => project.category === selected.id) : portfolio;
-  const cover = portfolio[0];
+  const projects = (stored ?? []).filter((project) => project.photos.length || project.videoUrl);
+  const visible = selected ? projects.filter((project) => project.category === selected.id) : projects;
 
   return (
-    <main className={styles.page}>
-      <header className={styles.hero}>
-        <div className={styles.heroContent}>
-          <div className={styles.heroCopy}>
-            <p className={styles.kicker}>Portofoliu</p>
-            <h1>Mobilier pentru <em>spații cu caracter.</em></h1>
-            <p>De la bucătării și dressinguri la spații comerciale, proiectăm mobilier în jurul felului în care folosești fiecare spațiu.</p>
-            <a className={styles.heroLink} href="#galerie">Explorează galeria <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <figure className={styles.heroVisual}>
-          {cover?.videoUrl ? <video controls playsInline preload="none" poster={cover.photos[0]?.url}
-            aria-label={`Film de prezentare — ${cover.title}`}><source src={cover.videoUrl} /></video> :
-            cover?.photos[0] && <EditorialImage src={cover.photos[0].url} alt={cover.title} priority sizes="(max-width: 760px) 100vw, 58vw" />}
-          <figcaption>{cover?.title ?? "Proiectele atelierului"}</figcaption>
-        </figure>
+    <main className={`container page-space ${styles.archive}`}>
+      <header className={styles.masthead} data-enter>
+        <h1 className="page-title">Portofoliu</h1>
+        <p className="body-lead">Mobilier la comandă pentru spații locuite, de la bucătării și dressinguri la birouri și magazine.</p>
       </header>
-
-      <section id="galerie" className={`container ${styles.gallery}`} aria-labelledby="titlu-galerie">
+      <section id="galerie" aria-label="Galerie de proiecte">
         <nav className={styles.filters} aria-label="Categorii portofoliu">
           <Link href="/portofoliu#galerie" aria-current={!selected ? "page" : undefined}>Toate</Link>
           {portfolioCategories.map((category) => (
-            <Link
-              key={category.id}
-              href={{ pathname: "/portofoliu", query: { categorie: category.id }, hash: "galerie" }}
-              aria-current={selected?.id === category.id ? "page" : undefined}
-            >
-              {category.label}
-            </Link>
+            <Link key={category.id} href={{ pathname: "/portofoliu", query: { categorie: category.id }, hash: "galerie" }}
+              aria-current={selected?.id === category.id ? "page" : undefined}>{category.label}</Link>
           ))}
         </nav>
 
-        <div className={styles.galleryHeader}>
-          <h2 id="titlu-galerie">{selected?.label ?? "Galerie"}</h2>
-
-        </div>
-
-        {visibleProjects.length > 0 ? (
-          <ul className={styles.grid}>
-            {visibleProjects.map((project) => (
+        {visible.length ? (
+          <ul className={styles.archiveList}>
+            {visible.map((project, index) => (
               <li key={project.id}>
-                <figure className={styles.project}>
-                  <div className={styles.projectImage}>
-                    {project.videoUrl ? <video src={project.videoUrl} controls playsInline preload="none"
-                      poster={project.photos[0]?.url} aria-label={`Film — ${project.title}`} /> :
-                      <EditorialImage src={project.photos[0].url} alt={project.title} sizes="(max-width: 520px) 94vw, 96vw" />}
+                <Link className={styles.entry} href={`/portofoliu/${project.id}`}>
+                  <div className={styles.entryImage}>
+                    {project.photos[0] ? <EditorialImage src={project.photos[0].url} alt=""
+                      priority={index === 0} sizes="(max-width: 760px) 94vw, 65vw" /> :
+                      <span>Film de proiect</span>}
                   </div>
-                  <figcaption>
-                    <p className={styles.category}>
-                      {portfolioCategories.find((category) => category.id === project.category)?.label}
-                    </p>
-                    <h3>{project.title}</h3>
-                    <p className={styles.description}>{project.description}</p>
-                  </figcaption>
-                </figure>
-                {project.photos.length > 1 && (
-                  <ul className={styles.photos} aria-label={`Fotografii suplimentare — ${project.title}`}>
-                    {project.photos.slice(1).map((photo, index) => (
-                      <li key={photo.path}>
-                        <a href={photo.url}>
-                          <img src={photo.url} alt={`${project.title} — fotografia ${index + 2}`} loading="lazy" decoding="async" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  <div className={styles.entryText}>
+                    <p className="eyebrow">{portfolioCategories.find((category) => category.id === project.category)?.label}</p>
+                    <h2>{project.title}</h2>
+                    <span className="text-link">Vezi proiectul <span aria-hidden="true">↗</span></span>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
-        ) : (
-          <div className={styles.empty}><p>Proiectele din această categorie vor apărea aici după ce le adaugi din panoul de administrare.</p><Link className="text-link" href="/admin/login">Intră în administrare <span aria-hidden="true">↗</span></Link></div>
-        )}
+        ) : <p className={styles.empty}>{stored ? "Momentan nu sunt proiecte publicate în această selecție." : "Portofoliul este momentan indisponibil."}</p>}
 
         <aside className={styles.inquiry}>
           <h2>Ai un proiect în minte?</h2>
-          <Link href="/solicita-oferta" className="btn dark">Solicită o ofertă <span aria-hidden="true">↗</span></Link>
+          <Link href="/solicita-oferta" className="btn dark">Solicită o ofertă</Link>
         </aside>
       </section>
     </main>

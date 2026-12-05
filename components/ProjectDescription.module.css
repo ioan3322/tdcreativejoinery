@@ -1,0 +1,5 @@
+.section { width: min(100%, 740px); margin: clamp(32px, 4vw, 56px) auto 0; }
+.section h2 { margin: 0 0 14px; font-size: clamp(2rem, 3vw, 3.5rem); line-height: 1; }
+.text { margin: 0; color: var(--muted); line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.text[data-expanded="false"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 10; overflow: hidden; }
+.section button { margin-top: 16px; }

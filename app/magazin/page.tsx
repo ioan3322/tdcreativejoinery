@@ -26,17 +26,15 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
 
   return (
     <main>
-      <header className={styles.hero}>
+      <header className={`container ${styles.hero}`}>
         <div className={styles.heroCopy}>
-          <div>
-            <p className={styles.kicker}>Colecția TD</p>
-            <h1>Magazin de <em>mobilier.</em></h1>
+          <div data-enter>
+            <h1 className="page-title">Magazin</h1>
             <p>Mobilier realizat la comandă, cu finisaje și dimensiuni adaptate spațiului tău.</p>
             <a href="#catalog" className={styles.heroLink}>Explorează catalogul <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <EditorialImage className={styles.heroImage} src={coverImage} alt={cover?.title ?? "Mobilier realizat la comandă"} priority sizes="(max-width: 760px) 100vw, 50vw" />
-        {cover && <span className={styles.heroCaption}>Proiect realizat · {cover.title}</span>}
+        <EditorialImage className={styles.heroImage} src={coverImage} alt={cover?.title ?? "Bucătărie, imagine de inspirație"} priority sizes="(max-width: 760px) 100vw, 50vw" />
       </header>
 
       <section id="catalog" className={`container ${styles.catalog}`} aria-labelledby="titlu-catalog">

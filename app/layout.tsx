@@ -5,7 +5,6 @@ import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
-import MotionObserver from "@/components/MotionObserver";
 import { contactInfo } from "@/lib/contact";
 import { homeDescription, homeTitle, siteName, siteUrl } from "@/lib/seo";
 
@@ -13,16 +12,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: homeTitle, template: `%s | ${siteName}` },
   description: homeDescription,
+  other: { "page-type": "service", "site-kind": "other" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ro">
+    <html lang="ro" data-type="service">
       <body>
         <a href="#continut" className="skip-link">Sari la conținut</a>
         <SiteHeader />
-        <MotionObserver />
-        <div id="continut">{children}</div>
+        <div id="continut" tabIndex={-1}>{children}</div>
         <footer className="site-footer">
           <div className="container">
             <div className="footer-grid">
@@ -32,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
               <nav aria-label="Legături utile">
                 <Link href="/portofoliu">Portofoliu</Link>
+                <Link href="/servicii">Servicii</Link>
                 <Link href="/magazin">Magazin</Link>
                 <Link href="/despre-noi">Despre atelier</Link>
               </nav>

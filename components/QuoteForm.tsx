@@ -26,10 +26,11 @@ export default function QuoteForm() {
   if (sent) return <div className="form-panel" role="status"><h2>Solicitarea ta a fost trimisă.</h2><p>Te vom contacta pentru a discuta proiectul.</p></div>;
 
   return (
-    <form method="post" onSubmit={submit} className="form-panel" style={{ display: "grid", gap: 16 }}>
+    <form method="post" onSubmit={submit} className="form-panel quote-form" aria-labelledby="titlu-formular">
+      <h2 className="form-heading" id="titlu-formular">Despre proiectul tău</h2>
       <label>Nume și prenume<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
       <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-      <label>Telefon <small>(opțional)</small><input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label>
+      <label><span>Telefon <small>(opțional)</small></span><input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label>
       <label>Tipul proiectului
         <select name="projectType" defaultValue="">
           <option value="">Alege o categorie</option>

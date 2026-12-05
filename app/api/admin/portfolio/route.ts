@@ -157,3 +157,30 @@ export function POST(request: Request) {
 export function PATCH(request: Request) {
   return saveProject(request, true);
 }
+
+export async function DELETE(request: Request) {
+  const supabase = await authorizeAdminRequest(request);
+  if (supabase instanceof Response) return supabase;
+
+  const { searchParams } = new URL(request.url);
+  const id = searchParams.get("id");
+  const version = searchParams.get("version");
+  if (!id || !uuid.test(id) || !version || !Number.isFinite(Date.parse(version))) {
+    return failure("Proiectul nu a fost specificat corect.");
+  }
+
+  const { data, error } = await supabase.from("portfolio_projects")
+    .delete().eq("id", id).eq("updated_at", version).select().maybeSingle();
+  if (error) return failure("Proiectul nu a putut fi șters.", 503);
+  if (!data) return failure("Proiectul a fost modificat sau șters între timp. Reîncarcă pagina.", 409);
+
+  const project = data as { image_paths: string[]; video_path?: string | null };
+  const paths = [...new Set([...project.image_paths, project.video_path]
+    .filter((path): path is string => typeof path === "string" && path.startsWith(`${id}/`)))];
+  if (paths.length) {
+    const { error: storageError } = await supabase.storage.from(portfolioBucket).remove(paths);
+    if (storageError) console.error("Deleted portfolio project media cleanup failed:", id, storageError.name);
+  }
+
+  return NextResponse.json({ success: true });
+}

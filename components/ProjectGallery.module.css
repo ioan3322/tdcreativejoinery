@@ -1,0 +1,27 @@
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: 68svh;
+  background: var(--mist);
+}
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.navigation { max-width: 860px; margin: 12px auto 0; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; }
+.controls button { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); cursor: pointer; }
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.thumbnails button { display: block; width: 100%; padding: 2px; border: 1px solid transparent; cursor: pointer; }
+.thumbnails button[aria-pressed="true"] { border-color: var(--ink); }
+.thumbnails img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mist); }
+@media (max-width: 760px) { .frame { aspect-ratio: 3 / 2; } }
+
+@media (min-width: 1536px) {
+  .frame { width: min(100%, 940px); max-height: 57svh; margin-inline: auto; }
+  .navigation { max-width: 740px; }
+}

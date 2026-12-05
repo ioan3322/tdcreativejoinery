@@ -14,22 +14,24 @@ const steps = [
   { title: "Montăm", text: "Realizăm piesele, potrivim finisajele și le montăm în spațiul lor." },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function About() {
   const portfolio = await getPortfolioProjects({ limit: 6, onlyPhotographed: true });
   const featured = portfolio?.[0];
   const film = portfolio?.find((project) => project.videoUrl);
   return (
     <main className="container page-space">
-      <section className={`editorial-split ${styles.intro}`}>
-        <div>
+      <section className={styles.intro}>
+        <div data-enter>
           <p className="eyebrow">Despre atelier</p>
-          <h1 className="page-title">Lucrăm pentru <em>spațiul tău.</em></h1>
+          <h1 className="page-title">Atelierul, de la schiță la montaj</h1>
           <p className="body-lead">TD Creative Joinery proiectează și realizează mobilier personalizat pentru locuințe și spații comerciale. Lucrăm cu lemn, furnir și finisaje alese în funcție de felul în care va fi folosită fiecare piesă.</p>
           <Link className="text-link" href="/portofoliu">Explorează portofoliul <span aria-hidden="true">→</span></Link>
         </div>
         <figure className={styles.image}>
           <EditorialImage src={featured?.photos[0]?.url ?? projects[2].image} alt={featured?.title ?? "Detaliu de interior și mobilier"} priority sizes="(max-width: 760px) 94vw, 46vw" />
-          <figcaption>{featured?.title ?? "Materiale și proporții"}</figcaption>
+          <figcaption>{featured?.title ?? "Imagine de inspirație"}</figcaption>
         </figure>
       </section>
 
@@ -46,7 +48,7 @@ export default async function About() {
 
       <section className={styles.process}>
         <Reveal>
-          <h2>Măsurăm. Desenăm. <em>Montăm.</em></h2>
+          <h2>Cum lucrăm</h2>
           <ol>
             {steps.map((step, index) => <li key={step.title}><span>0{index + 1} / 03</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
           </ol>

@@ -7,6 +7,7 @@ import CartIndicator from "./CartIndicator";
 
 const links = [
   { href: "/portofoliu", text: "Portofoliu" },
+  { href: "/servicii", text: "Servicii" },
   { href: "/magazin", text: "Magazin" },
   { href: "/despre-noi", text: "Despre atelier" },
   { href: "/contact", text: "Contact" },
@@ -14,12 +15,12 @@ const links = [
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const isHome = pathname === "/" || pathname === "/home";
+
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="site-header" data-home={isHome} onKeyDown={(event) => {
+    <header className="site-header" onKeyDown={(event) => {
       if (event.key === "Escape" && open) {
         setOpen(false);
         menuButton.current?.focus();
@@ -36,11 +37,11 @@ export default function SiteHeader() {
             <Link key={href} href={href} prefetch={false} onClick={() => setOpen(false)}
               aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}>{text}</Link>
           ))}
-          <Link className="nav-quote" href="/solicita-oferta" onClick={() => setOpen(false)}>Discută proiectul <span aria-hidden="true">↗</span></Link>
+          <Link className="nav-quote" href="/solicita-oferta" onClick={() => setOpen(false)}>Solicită o ofertă <span aria-hidden="true">↗</span></Link>
         </nav>
         <div className="header-actions">
           <Link className="cart-link" href="/cos" onClick={() => setOpen(false)}>Coș <CartIndicator /></Link>
-          <Link className="btn dark header-quote" href="/solicita-oferta">Cere o ofertă <span aria-hidden="true">↗</span></Link>
+          <Link className="btn dark header-quote" href="/solicita-oferta">Solicită o ofertă <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </header>

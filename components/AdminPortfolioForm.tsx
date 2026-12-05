@@ -39,6 +39,7 @@ async function preparePhoto(file: File) {
 export default function AdminPortfolioForm({ project }: { project?: PortfolioProject }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [newProjectId, setNewProjectId] = useState("");
@@ -113,6 +114,27 @@ export default function AdminPortfolioForm({ project }: { project?: PortfolioPro
     }
   }
 
+  async function remove() {
+    if (!project || busy || deleting) return;
+    if (!window.confirm(`Ștergi definitiv proiectul „${project.title}” și fișierele lui?`)) return;
+
+    setError("");
+    setNotice("");
+    setDeleting(true);
+    try {
+      const query = new URLSearchParams({ id: project.id, version: project.updated_at });
+      const response = await fetch(`/api/admin/portfolio?${query}`, { method: "DELETE" });
+      if (!response.ok) {
+        const result = await response.json().catch(() => null) as { error?: string } | null;
+        throw new Error(result?.error ?? "Proiectul nu a putut fi șters.");
+      }
+      router.refresh();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Proiectul nu a putut fi șters.");
+      setDeleting(false);
+    }
+  }
+
   return (
     <form method="post" onSubmit={submit} style={{ maxWidth: 720 }}>
       {project && <>
@@ -120,7 +142,7 @@ export default function AdminPortfolioForm({ project }: { project?: PortfolioPro
         <input type="hidden" name="version" value={project.updated_at} />
       </>}
       <input type="hidden" name="current_video" value={project?.videoPath ?? ""} />
-      <fieldset disabled={busy} style={{ border: 0, display: "grid", gap: 14, margin: 0, padding: "16px 0" }}>
+      <fieldset disabled={busy || deleting} style={{ border: 0, display: "grid", gap: 14, margin: 0, padding: "16px 0" }}>
         <label>Titlu <input name="title" defaultValue={project?.title} required minLength={2} maxLength={150} /></label>
         <label>
           Categorie
@@ -172,9 +194,16 @@ export default function AdminPortfolioForm({ project }: { project?: PortfolioPro
           <input type="file" name="video" accept="video/mp4,video/webm" />
         </label>
         <small>MP4 sau WebM · maximum 16 MB. Filmul este găzduit în Supabase și apare în pagina publică a proiectului.</small>
-        <button type="submit" className="btn dark" style={{ justifySelf: "start" }}>
-          {busy ? "Se salvează…" : project ? "Salvează modificările" : "Adaugă proiectul"}
-        </button>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <button type="submit" className="btn dark">
+            {busy ? "Se salvează…" : project ? "Salvează modificările" : "Adaugă proiectul"}
+          </button>
+          {project && (
+            <button type="button" className="btn" onClick={remove}>
+              {deleting ? "Se șterge…" : "Șterge proiectul"}
+            </button>
+          )}
+        </div>
       </fieldset>
       {error && <p role="alert" style={{ color: "#a33d2f" }}>{error}</p>}
       {notice && <p role="status" style={{ color: "#3f704a" }}>{notice}</p>}

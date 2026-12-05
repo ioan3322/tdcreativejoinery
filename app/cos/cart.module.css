@@ -15,3 +15,7 @@
 .empty p { margin: 0 0 15px; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
 @media (max-width: 440px) { .items li { grid-template-columns: 55px minmax(0, 1fr) auto; gap: 10px; } }
+
+.quantity button { width: 44px; height: 44px; cursor: pointer; }
+.items li > div { min-width: 0; overflow-wrap: anywhere; }
+.remove { min-height: 44px; cursor: pointer; }
