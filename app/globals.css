@@ -130,13 +130,14 @@ button:disabled { cursor: wait; opacity: .65; }
 #continut { min-height: 60vh; }
 .page-title { overflow-wrap: anywhere; }
 .page-space { padding-bottom: clamp(56px, 9vw, 124px); }
-.site-header { color: var(--ink); background: var(--cream); border-color: var(--line); }
-.wordmark-logo { filter: brightness(.18); }
-.site-navigation a, .cart-link { color: var(--ink); }
-.site-navigation a:hover, .site-navigation a[aria-current="page"], .cart-link:hover { color: var(--clay); }
-.site-navigation a::after { background: var(--clay); }
-.header-actions .btn { color: var(--paper); background: var(--forest); border-color: var(--forest); }
-.cart-count { color: var(--clay) !important; }
+/* Header is forest so the logo shows in its original cream-and-black colours */
+.site-header { color: var(--paper); background: var(--forest); border-color: rgb(238 240 235 / 12%); }
+.site-navigation a, .cart-link { color: #dfe7e1; }
+.site-navigation a:hover, .site-navigation a[aria-current="page"], .cart-link:hover { color: #f0d2ad; }
+.site-navigation a::after { background: var(--oak); }
+.header-actions .btn { color: var(--forest); background: var(--paper); border-color: var(--paper); }
+.header-actions .btn:hover { color: var(--forest); background: #f0d2ad; border-color: #f0d2ad; }
+.cart-count { color: #f0d2ad !important; }
 .footer-brand { font-size: clamp(2.2rem, 4.5vw, 4.7rem); }
 .footer-grid nav { align-content: start; font-size: .85rem; }
 .footer-contact { overflow-wrap: anywhere; }
@@ -153,11 +154,12 @@ button:disabled { cursor: wait; opacity: .65; }
   .site-navigation, .header-actions { gap: 14px; }
 }
 @media (max-width: 960px) {
-  .menu-toggle { color: var(--ink); border-color: var(--line); }
-  .site-navigation { background: var(--cream); border-color: var(--line); box-shadow: none; }
-  .site-navigation a { padding-block: 14px; border-bottom-color: var(--line); font-size: .94rem; }
-  .site-navigation .nav-quote { color: var(--paper); background: var(--forest); }
+  .menu-toggle { color: var(--paper); border-color: rgb(238 240 235 / 30%); }
+  .site-navigation { background: var(--forest); border-color: rgb(238 240 235 / 12%); box-shadow: none; }
+  .site-navigation a { padding-block: 14px; border-bottom-color: rgb(238 240 235 / 14%); font-size: .94rem; }
+  .site-navigation .nav-quote { color: var(--forest); background: var(--paper); }
 }
+
 @media (max-width: 760px) {
   .quote-layout { grid-template-columns: 1fr; }
 }
