@@ -61,7 +61,7 @@
 .photo { z-index: -2; object-fit: cover; }
 .featured .tile::before {
   z-index: -1;
-  background: linear-gradient(0deg, #211911f5, #21191112 85%);
+  background: linear-gradient(0deg, rgb(20 33 27 / 96%), rgb(20 33 27 / 8%) 85%);
   content: "";
 }
 .featured h2 { font-size: clamp(3rem, 5vw, 6rem); }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import { contactInfo } from "@/lib/contact";

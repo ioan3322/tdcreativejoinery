@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   if (!hasSupabaseAuthConfig() || !hasSupabaseServerConfig()) {
-    return <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}><p className="eyebrow">Administrare</p><h1>Panoul de administrare nu este configurat</h1><p style={{ color: "#6e675e", lineHeight: 1.7 }}>Configurează credențialele Supabase în variabilele de mediu ale aplicației, apoi reîncarcă pagina.</p></main>;
+    return <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}><p className="eyebrow">Administrare</p><h1>Panoul de administrare nu este configurat</h1><p style={{ color: "var(--muted)", lineHeight: 1.7 }}>Configurează credențialele Supabase în variabilele de mediu ale aplicației, apoi reîncarcă pagina.</p></main>;
   }
 
   try {
@@ -81,5 +81,5 @@ function logAdminError(context: string, error: unknown) {
 }
 
 function AdminUnavailable() {
-  return <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}><p className="eyebrow">Administrare</p><h1>Panoul de administrare nu este disponibil</h1><p style={{ color: "#6e675e", lineHeight: 1.7 }}>Serviciul de administrare nu a putut fi contactat. Verifică variabilele Supabase și încearcă din nou.</p></main>;
+  return <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}><p className="eyebrow">Administrare</p><h1>Panoul de administrare nu este disponibil</h1><p style={{ color: "var(--muted)", lineHeight: 1.7 }}>Serviciul de administrare nu a putut fi contactat. Verifică variabilele Supabase și încearcă din nou.</p></main>;
 }

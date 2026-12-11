@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div style={{ alignSelf: "center" }}>
           <p className="eyebrow">{product.category}</p>
           <h1 className="product-title">{product.name}</h1>
-          <p style={{ color: "#6e675e", lineHeight: 1.8 }}>{product.description}</p>
+          <p style={{ color: "var(--muted)", lineHeight: 1.8 }}>{product.description}</p>
           {product.price !== null ? (
             <>
               <strong style={{ display: "block", fontSize: 22, margin: "28px 0" }}>{formatPrice(product.price)}</strong>
@@ -83,11 +83,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </>
           ) : (
             <>
-              <p style={{ color: "#936c4d", margin: "28px 0" }}>Prețul se stabilește în funcție de proiect.</p>
+              <p style={{ color: "var(--oak-ink)", margin: "28px 0" }}>Prețul se stabilește în funcție de proiect.</p>
               <Link className="btn dark" href="/solicita-oferta">Solicită o ofertă</Link>
             </>
           )}
-          <div className="line" style={{ marginTop: 36, paddingTop: 20, color: "#6e675e", fontSize: 13 }}>
+          <div className="line" style={{ marginTop: 36, paddingTop: 20, color: "var(--muted)", fontSize: 13 }}>
             Dimensiuni și finisaje personalizabile. Livrarea se confirmă după evaluarea comenzii.
           </div>
         </div>
