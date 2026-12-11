@@ -1,5 +1,5 @@
 export const contactInfo = {
-  email: "office@tdecreativejoinery.ro",
+  email: "office@tdcreativejoinery.ro",
   phone: "0747235978",
   telephone: "+40747235978",
   phoneHref: "tel:+40747235978",
