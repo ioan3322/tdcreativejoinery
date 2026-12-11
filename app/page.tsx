@@ -36,6 +36,7 @@ export default async function Home() {
           <div className={styles.heroCopy} data-enter>
             <p>Atelier de mobilier la comandă</p>
             <h1 id="titlu-acasa">Mobilier cu suflet,<br /> creat pentru tine</h1>
+            <span className={styles.dimension} aria-hidden="true"><span>Proiectat la milimetru</span></span>
             <Link href="/portofoliu" className={styles.heroLink}>Explorează portofoliul <span aria-hidden="true">↗</span></Link>
           </div>
           {cover ? <Link className={styles.caption} href={`/portofoliu/${cover.id}`}>{cover.title} <span aria-hidden="true">↗</span></Link> :

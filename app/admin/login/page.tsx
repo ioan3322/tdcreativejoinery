@@ -48,7 +48,7 @@ export default function AdminLogin() {
       setPending(false);
     }
   }
-  const linkButton = { background: "none", border: 0, padding: 0, color: "#936c4d", cursor: "pointer", textDecoration: "underline", justifySelf: "start" } as const;
+  const linkButton = { background: "none", border: 0, padding: 0, color: "var(--oak-ink)", cursor: "pointer", textDecoration: "underline", justifySelf: "start" } as const;
   const switchMode = (reset: boolean) => { setResetMode(reset); setResetSent(false); setError(""); };
 
   if (resetMode) {
