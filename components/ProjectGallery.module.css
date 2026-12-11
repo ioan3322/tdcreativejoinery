@@ -19,6 +19,34 @@
 .thumbnails button { display: block; width: 100%; padding: 2px; border: 1px solid transparent; cursor: pointer; }
 .thumbnails button[aria-pressed="true"] { border-color: var(--ink); }
 .thumbnails img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mist); }
+.expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: rgb(0 0 0 / .6);
+  color: #fff;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: #111;
+  color: #fff;
+}
+.fullscreen .frame { flex: 1; width: 100%; max-height: none; aspect-ratio: auto; margin: 0; background: transparent; }
+.fullscreen .navigation { width: 100%; max-width: 860px; }
+.fullscreen .controls button { color: #fff; border-color: rgb(255 255 255 / .4); background: transparent; }
+.fullscreen .thumbnails { grid-template-columns: repeat(auto-fit, minmax(48px, 64px)); justify-content: center; }
+.fullscreen .thumbnails button { background: transparent; }
+.fullscreen .thumbnails button[aria-pressed="true"] { border-color: #fff; }
 @media (max-width: 760px) { .frame { aspect-ratio: 3 / 2; } }
 
 @media (min-width: 1536px) {
