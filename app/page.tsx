@@ -11,6 +11,16 @@ import styles from "./home.module.css";
 export const metadata = { ...pageMetadata("Mobilier la comandă", homeDescription, "/"), title: { absolute: homeTitle } };
 export const dynamic = "force-dynamic";
 
+// Logos downloaded from each company's official website (public/partners).
+const partners = [
+  { name: "EGGER", url: "https://www.egger.com/", logo: "/partners/egger.svg" },
+  { name: "Blum", url: "https://www.blum.com/", logo: "/partners/blum.svg" },
+  { name: "Grandex", url: "https://www.grandex.eu/", logo: "/partners/grandex.png", invert: true }, // official logo is white-only
+  { name: "Danibrum", url: "https://www.danibrum.ro/", logo: "/partners/danibrum.svg" },
+  { name: "Lamello", url: "https://lamello.com/", logo: "/partners/lamello.svg" },
+  { name: "Kronospan", url: "https://www.kronospan.com/", logo: "/partners/kronospan.svg" },
+];
+
 export default async function Home() {
   const stored = await getPortfolioProjects({ onlyPhotographed: true });
   const selected = (stored ?? []).filter((project) => project.photos.length).slice(0, 3);
@@ -74,6 +84,25 @@ export default async function Home() {
           </ul>
         </section>
       )}
+
+      <section className={`container ${styles.partners}`} aria-labelledby="titlu-parteneri">
+        <div className={styles.sectionHeading}>
+          <h2 id="titlu-parteneri">Lucrăm cu materiale<br /> de la producători de top</h2>
+          <p>Plăci, feronerie și sisteme de îmbinare de la parteneri în care avem încredere.</p>
+        </div>
+        <ul className={styles.partnerGrid}>
+          {partners.map((partner, index) => (
+            <li key={partner.name}>
+              <a href={partner.url} target="_blank" rel="noopener noreferrer" className={styles.partner}
+                aria-label={`${partner.name}, site oficial (se deschide într-un tab nou)`}>
+                <span className={styles.partnerIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <img src={partner.logo} alt={`Logo ${partner.name}`} loading="lazy" className={partner.invert ? styles.logoInk : undefined} />
+                <span className={styles.partnerUrl} aria-hidden="true">{new URL(partner.url).hostname.replace("www.", "")} ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className={styles.inquiry}>
         <div className={`container ${styles.inquiryInner}`}>
