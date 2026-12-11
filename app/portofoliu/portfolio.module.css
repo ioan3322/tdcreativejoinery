@@ -3,34 +3,64 @@
 .filters { display: flex; flex-wrap: wrap; column-gap: clamp(16px, 3vw, 44px); border-block: 1px solid var(--line); padding-block: 6px; margin-bottom: clamp(28px, 5vw, 75px); }
 .filters a { padding-block: 12px; font-size: .85rem; color: var(--muted); }
 .filters a[aria-current], .filters a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
-.archiveList { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(54px, 9vw, 138px); }
-.entry { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: clamp(20px, 5vw, 76px); }
-.archiveList > li:nth-child(even) .entry { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.archiveList > li:nth-child(even) .entryImage { grid-column: 2; grid-row: 1; }
 .entryImage { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--mist); }
 .entryImage img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.entry .entryImage { aspect-ratio: 4 / 3; max-height: 520px; }
-.entryText { border-top: 1px solid var(--line); padding: 18px 0; }
-.entryText h2, .inquiry h2, .film h2 { font-size: clamp(2.4rem, 4.5vw, 5rem); line-height: .96; margin: 12px 0 18px; overflow-wrap: anywhere; }
+.inquiry h2, .film h2 { font-size: clamp(2.4rem, 4.5vw, 5rem); line-height: .96; margin: 12px 0 18px; overflow-wrap: anywhere; }
+.filterDropdown { display: none; }
+
+/* Masonry: coloane CSS, fiecare imagine își păstrează proporția */
+.masonry { list-style: none; padding: 0; margin: 0; columns: 3; column-gap: clamp(12px, 1.6vw, 22px); }
+.masonry > li { break-inside: avoid; margin-bottom: clamp(12px, 1.6vw, 22px); }
+.tile { position: relative; display: block; overflow: hidden; background: var(--mist); }
+.tile img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease-out); }
+.tileFilm { display: grid; place-items: center; aspect-ratio: 4 / 3; color: var(--muted); }
+.tileOverlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(16px, 2vw, 28px); color: var(--paper); background: linear-gradient(to top, rgb(16 22 19 / 85%), rgb(16 22 19 / 50%) 55%, rgb(16 22 19 / 25%)); opacity: 0; transition: opacity .35s ease; }
+.tileOverlay h2 { margin: 6px 0 0; font-size: clamp(1.4rem, 2vw, 2.1rem); line-height: 1.05; overflow-wrap: anywhere; }
+.tileCategory { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #f0d2ad; }
+.tileCategory, .tileOverlay h2 { transform: translateY(18px); opacity: 0; transition: transform .5s var(--ease-out), opacity .4s ease; }
+.tileOverlay h2 { transition-delay: .06s; }
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .tile:hover .tileOverlay, .tile:focus-visible .tileOverlay { opacity: 1; }
+  .tile:hover .tileCategory, .tile:hover .tileOverlay h2,
+  .tile:focus-visible .tileCategory, .tile:focus-visible .tileOverlay h2 { transform: none; opacity: 1; }
+  .tile:hover img { transform: scale(1.04); }
+}
+/* Fără hover (telefon, tabletă): doar imaginea; titlul rămâne pentru cititoarele de ecran */
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .tileOverlay { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile img, .tileOverlay, .tileCategory, .tileOverlay h2 { transition: none; }
+  .tile:hover img { transform: none; }
+}
+@media (max-width: 1100px) { .masonry { columns: 2; } }
 .empty { padding-block: 42px; color: var(--muted); }
 .inquiry { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: clamp(24px, 5vw, 65px); margin-top: clamp(46px, 8vw, 115px); background: var(--mist); }
 .inquiry h2 { margin: 0; }
 .film { margin-top: 56px; }
 .film video { width: min(100%, 1120px); max-height: 72svh; background: var(--ink); }
 @media (max-width: 760px) {
-  .masthead, .entry, .archiveList > li:nth-child(even) .entry { grid-template-columns: 1fr; }
-  .archiveList > li:nth-child(even) .entryImage { grid-column: 1; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; }
-  .filters a { white-space: nowrap; }
+  .masthead { grid-template-columns: 1fr; }
   .inquiry { flex-direction: column; align-items: start; }
+  .filters { display: none; }
+  .filterDropdown { display: block; position: relative; margin-bottom: 24px; border: 1px solid var(--line); background: var(--paper); }
+  .filterDropdown summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; font-size: .9rem; color: var(--muted); cursor: pointer; list-style: none; }
+  .filterDropdown summary::-webkit-details-marker { display: none; }
+  .filterDropdown summary strong { margin-right: auto; color: var(--ink); }
+  .filterDropdown summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-3px) rotate(45deg); transition: transform .2s ease; }
+  .filterDropdown[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .filterDropdown nav { position: absolute; z-index: 5; top: 100%; left: -1px; right: -1px; display: grid; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 28px rgb(16 22 19 / 14%); }
+  .filterDropdown nav a { padding: 13px 16px; font-size: .9rem; border-top: 1px solid var(--mist); }
+  .filterDropdown nav a[aria-current] { color: var(--forest); font-weight: 700; background: var(--mist); }
+  .masonry { column-gap: 10px; }
+  .masonry > li { margin-bottom: 10px; }
 }
+@media (max-width: 420px) { .masonry { columns: 1; } }
 
 @media (min-width: 1536px) {
   .masthead { padding-block: 48px 40px; }
   .filters { margin-bottom: 48px; }
-  .archiveList { gap: 86px; }
-  .entry { gap: 50px; }
-  .entryText h2, .inquiry h2, .film h2 { font-size: 3.7rem; }
+  .inquiry h2, .film h2 { font-size: 3.7rem; }
   .inquiry { padding: 42px; margin-top: 74px; }
   .film video { width: min(100%, 960px); max-height: 60svh; }
 }

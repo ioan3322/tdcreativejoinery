@@ -32,22 +32,30 @@ export default async function Portfolio({ searchParams }: { searchParams: Promis
               aria-current={selected?.id === category.id ? "page" : undefined}>{category.label}</Link>
           ))}
         </nav>
+        {/* Pe telefon: aceleași linkuri într-o listă derulantă, fără JavaScript */}
+        <details key={selected?.id ?? "toate"} className={styles.filterDropdown}>
+          <summary>Categorie: <strong>{selected?.label ?? "Toate"}</strong></summary>
+          <nav aria-label="Categorii portofoliu (mobil)">
+            <Link href="/portofoliu#galerie" aria-current={!selected ? "page" : undefined}>Toate</Link>
+            {portfolioCategories.map((category) => (
+              <Link key={category.id} href={{ pathname: "/portofoliu", query: { categorie: category.id }, hash: "galerie" }}
+                aria-current={selected?.id === category.id ? "page" : undefined}>{category.label}</Link>
+            ))}
+          </nav>
+        </details>
 
         {visible.length ? (
-          <ul className={styles.archiveList}>
+          <ul className={styles.masonry}>
             {visible.map((project, index) => (
               <li key={project.id}>
-                <Link className={styles.entry} href={`/portofoliu/${project.id}`}>
-                  <div className={styles.entryImage}>
-                    {project.photos[0] ? <EditorialImage src={project.photos[0].url} alt=""
-                      priority={index === 0} sizes="(max-width: 760px) 94vw, 65vw" /> :
-                      <span>Film de proiect</span>}
-                  </div>
-                  <div className={styles.entryText}>
-                    <p className="eyebrow">{portfolioCategories.find((category) => category.id === project.category)?.label}</p>
+                <Link className={styles.tile} href={`/portofoliu/${project.id}`}>
+                  {project.photos[0] ? <EditorialImage src={project.photos[0].url} alt=""
+                    priority={index < 2} sizes="(max-width: 420px) 94vw, (max-width: 1100px) 47vw, 31vw" /> :
+                    <span className={styles.tileFilm}>Film de proiect</span>}
+                  <span className={styles.tileOverlay}>
+                    <span className={styles.tileCategory}>{portfolioCategories.find((category) => category.id === project.category)?.label}</span>
                     <h2>{project.title}</h2>
-                    <span className="text-link">Vezi proiectul <span aria-hidden="true">↗</span></span>
-                  </div>
+                  </span>
                 </Link>
               </li>
             ))}
