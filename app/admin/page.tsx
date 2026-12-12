@@ -26,11 +26,16 @@ export default async function AdminPage() {
     if (!user) redirect("/admin/login");
     if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p><AdminLogoutButton /></main>;
 
-    const [portfolio, { data: products, error }] = await Promise.all([
+    const supabase = getSupabaseServerClient();
+    const [portfolio, { data: products, error }, { data: messages, error: messagesError }] = await Promise.all([
       getPortfolioProjects(),
-      getSupabaseServerClient().from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false }),
+      supabase.from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false }),
+      // shortcut: last 200 only, add paging if the inbox grows past that.
+      supabase.from("quote_requests").select("id,name,email,phone,project_type,message,created_at").order("created_at", { ascending: false }).limit(200),
     ]);
     if (error) console.error("Supabase admin product list failed:", error.code);
+    if (messagesError) console.error("Supabase admin message list failed:", messagesError.code);
+    const formatDate = new Intl.DateTimeFormat("ro-RO", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Bucharest" });
 
     return (
       <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}>
@@ -39,10 +44,21 @@ export default async function AdminPage() {
           <AdminLogoutButton />
         </div>
         <nav aria-label="Secțiuni de administrare" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <a className="btn" href="#mesaje">Mesaje{messages?.length ? ` (${messages.length})` : ""}</a>
           <a className="btn" href="#produse">Produse</a>
           <a className="btn" href="#proiecte">Portofoliu</a>
         </nav>
-        <section id="produse" style={{ marginTop: 55, scrollMarginTop: 95 }}>
+        <section id="mesaje" style={{ marginTop: 55, scrollMarginTop: 95 }}>
+          <h2>Mesaje primite</h2>
+          {messagesError ? <p>Mesajele nu sunt disponibile momentan.</p> : !messages?.length ? <p>Nu ai primit încă mesaje.</p> : messages.map((m) => (
+            <details key={m.id} style={{ margin: "12px 0", border: "1px solid var(--line)", padding: 16 }}>
+              <summary style={{ cursor: "pointer" }}><strong>{m.name}</strong> — <time dateTime={m.created_at}>{formatDate.format(new Date(m.created_at))}</time>{m.project_type ? ` · ${m.project_type}` : ""}</summary>
+              <p style={{ margin: "12px 0 6px" }}><a href={`mailto:${m.email}`}>{m.email}</a>{m.phone ? <> · <a href={`tel:${m.phone}`}>{m.phone}</a></> : null}</p>
+              <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.6, margin: 0 }}>{m.message}</p>
+            </details>
+          ))}
+        </section>
+        <section id="produse" style={{ marginTop: 70, scrollMarginTop: 95 }}>
           <h2>Gestionează magazinul</h2>
           {error ? <p>Catalogul de produse nu este disponibil momentan.</p> : (
             <>
