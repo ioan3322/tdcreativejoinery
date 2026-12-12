@@ -1,9 +1,6 @@
 import Link from "next/link";
 import EditorialImage from "@/components/EditorialImage";
 import JsonLd from "@/components/JsonLd";
-import { projects } from "@/lib/data";
-import { getPortfolioProjects } from "@/lib/portfolio-server";
-import { portfolioCategories } from "@/lib/portfolio";
 import { contactInfo } from "@/lib/contact";
 import { homeDescription, homeTitle, pageMetadata, siteName, siteUrl } from "@/lib/seo";
 import styles from "./home.module.css";
@@ -21,10 +18,22 @@ const partners = [
   { name: "Kronospan", url: "https://www.kronospan.com/", logo: "/partners/kronospan.svg" },
 ];
 
-export default async function Home() {
-  const stored = await getPortfolioProjects({ onlyPhotographed: true });
-  const selected = (stored ?? []).filter((project) => project.photos.length).slice(0, 3);
-  const cover = selected.find((project) => project.category === "bucatarii") ?? selected[0];
+// Fixed showcase photos from the workshop (public/prezentare), not from the database.
+const showcase = [
+  { src: "/prezentare/receptie-nuc.webp", alt: "Recepție din furnir de nuc cu iluminare ascunsă" },
+  { src: "/prezentare/bucatarie-detaliu.webp", alt: "Chiuvetă neagră încastrată în blat de cuarț alb" },
+  { src: "/prezentare/stand-comercial.webp", alt: "Stand comercial cu rafturi și blat de primire iluminat" },
+  { src: "/prezentare/canapea-receptie.webp", alt: "Bancă curbată tapițată, cu jardinieră integrată și lumină la bază" },
+  { src: "/prezentare/comoda-nuc.webp", alt: "Comodă cu sertare, cu fronturi din nuc" },
+];
+
+const services = [
+  { title: "Mobilă la comandă", text: "Bucătării, mobilier pentru casă și amenajări comerciale, construite pe dimensiunile exacte ale spațiului tău." },
+  { title: "Refacere corpuri și fronturi", text: "Dai un aer nou mobilierului fără să schimbi tot: păstrăm ce e bun și refacem doar ce s-a uzat." },
+  { title: "Frezare CNC în MDF și PAL", text: "Fronturi cu model, panouri, grile și decupaje executate precis pe CNC-ul din atelier, după desenul tău sau proiectate de noi." },
+];
+
+export default function Home() {
 
   return (
     <main>
@@ -39,8 +48,9 @@ export default async function Home() {
 
       <section className={styles.hero} aria-labelledby="titlu-acasa">
         <figure className={styles.cover}>
-          <EditorialImage src={cover?.photos[0].url ?? projects[0].image}
-            alt={cover?.title ?? "Interior de bucătărie, imagine de inspirație"} priority sizes="100vw" />
+          <EditorialImage src="/prezentare/bucatarie-verde.webp" alt="Bucătărie verde cu blat de cuarț, realizată în atelierul TD Creative Joinery" priority sizes="100vw" />
+          {/* Muted looping hero video; the photo stays underneath as poster and for reduced motion. */}
+          <video src="/prezentare/hero.mp4" poster="/prezentare/bucatarie-verde.webp" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
         </figure>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy} data-enter>
@@ -49,41 +59,41 @@ export default async function Home() {
             <span className={styles.dimension} aria-hidden="true"><span>Proiectat la milimetru</span></span>
             <Link href="/portofoliu" className={styles.heroLink}>Explorează portofoliul <span aria-hidden="true">↗</span></Link>
           </div>
-          {cover ? <Link className={styles.caption} href={`/portofoliu/${cover.id}`}>{cover.title} <span aria-hidden="true">↗</span></Link> :
-            <span className={styles.caption}>Imagine de inspirație</span>}
+          <span className={styles.caption}>Bucătărie realizată în atelierul nostru</span>
         </div>
       </section>
 
       <section className={`container ${styles.intro}`}>
-        <p className="eyebrow">TD Creative Joinery</p>
+        <p className="eyebrow">Despre atelier</p>
         <div>
           <h2>Mobilier proiectat în jurul spațiului tău.</h2>
-          <p>Proiectăm, producem și montăm mobilier la comandă pentru locuințe și spații comerciale. Pornim de la măsurători și de la felul în care folosești încăperea.</p>
+          <p>La TD Creative Joinery, fiecare piesă pornește de la măsurătorile tale și de la felul în care folosești încăperea. Proiectăm, producem în atelierul nostru și montăm mobilier pentru locuințe și spații comerciale, așa că ai un singur partener de la primul desen până la ultimul front reglat.</p>
+          <ul className={styles.services}>
+            {services.map((service) => (
+              <li key={service.title}><h3>{service.title}</h3><p>{service.text}</p></li>
+            ))}
+          </ul>
           <Link className="text-link" href="/servicii">Descoperă serviciile</Link>
         </div>
       </section>
 
-      {selected.length > 0 && (
-        <section className={`container ${styles.selection}`}>
-          <div className={styles.sectionHeading}>
-            <h2>Proiecte recente</h2>
-            <Link className="text-link" href="/portofoliu">Toate proiectele</Link>
-          </div>
-          <ul className={styles.selectionGrid}>
-            {selected.map((project) => (
-              <li key={project.id}>
-                <Link className={styles.project} href={`/portofoliu/${project.id}`}>
-                  <div className={styles.projectImage} data-editorial-reveal>
-                    <EditorialImage src={project.photos[0].url} alt="" sizes="(max-width: 700px) 90vw, 55vw" />
-                  </div>
-                  <p>{portfolioCategories.find((category) => category.id === project.category)?.label}</p>
-                  <h3>{project.title}</h3>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section className={`container ${styles.selection}`} aria-labelledby="titlu-atelier">
+        <div className={styles.sectionHeading}>
+          <h2 id="titlu-atelier">Din atelierul nostru</h2>
+          <Link className="text-link" href="/portofoliu">Vezi portofoliul</Link>
+        </div>
+        <ul className={styles.showcaseGrid}>
+          {showcase.map((item) => (
+            <li key={item.src}>
+              <figure className={styles.project}>
+                <div className={styles.projectImage} data-editorial-reveal>
+                  <EditorialImage src={item.src} alt={item.alt} sizes="(max-width: 700px) 90vw, 40vw" />
+                </div>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className={`container ${styles.partners}`} aria-labelledby="titlu-parteneri">
         <div className={styles.sectionHeading}>
