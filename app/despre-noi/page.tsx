@@ -1,3 +1,4 @@
+import { processSteps } from "@/lib/process";
 import Link from "next/link";
 import EditorialImage from "@/components/EditorialImage";
 import Reveal from "@/components/Reveal";
@@ -8,11 +9,7 @@ import styles from "./about.module.css";
 
 export const metadata = pageMetadata("Despre atelierul de mobilier", "Află cum proiectează și realizează TD Creative Joinery mobilier personalizat, de la alegerea materialelor și a finisajelor până la piesa finală.", "/despre-noi");
 
-const steps = [
-  { title: "Măsurăm", text: "Înțelegem camera, circulația și lucrurile care au nevoie de un loc al lor." },
-  { title: "Desenăm", text: "Fixăm proporțiile și discutăm materialele, finisajele și fiecare detaliu." },
-  { title: "Montăm", text: "Realizăm piesele, potrivim finisajele și le montăm în spațiul lor." },
-];
+const steps = processSteps;
 
 export const dynamic = "force-dynamic";
 

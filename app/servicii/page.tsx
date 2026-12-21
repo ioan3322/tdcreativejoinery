@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./services.module.css";
+import ReviewForm from "@/components/ReviewForm";
+import ReviewList from "@/components/ReviewList";
+import { getApprovedReviews } from "@/lib/reviews";
 
 export const metadata = pageMetadata("Servicii de mobilier la comandă", "Mobilă la comandă completă, refacere corpuri și fronturi, frezare CNC în MDF și PAL.", "/servicii");
 
@@ -33,7 +36,8 @@ const services = [
 
 export const dynamic = "force-dynamic";
 
-export default function Services() {
+export default async function Services() {
+  const reviews = await getApprovedReviews(4);
   return (
     <main className="container page-space">
       <header className={styles.intro} data-enter>
@@ -57,6 +61,14 @@ export default function Services() {
           </li>
         ))}
       </ul>
+      <section id="recenzii" className={styles.reviews} aria-labelledby="titlu-recenzii-clienti">
+        <div>
+          <h2 id="titlu-recenzii-clienti">Recenzii de la clienți</h2>
+          <p>Ai lucrat cu noi? Spune-ne cum a fost. Folosește numărul comenzii primit de la noi, ca să știm că recenzia vine de la un client real.</p>
+          {reviews && reviews.length > 0 && <ReviewList reviews={reviews} />}
+        </div>
+        <ReviewForm />
+      </section>
     </main>
   );
 }

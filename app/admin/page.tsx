@@ -7,6 +7,8 @@ import AdminProductList from "@/components/AdminProductList";
 import AdminLogoutButton from "@/components/AdminLogoutButton";
 import AdminMessageList from "@/components/AdminMessageList";
 import AdminHeroPhotos from "@/components/AdminHeroPhotos";
+import AdminReviewList from "@/components/AdminReviewList";
+import type { Review } from "@/lib/reviews";
 import { getHeroPhotos } from "@/lib/hero";
 import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
 
@@ -30,18 +32,21 @@ export default async function AdminPage() {
     if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p><AdminLogoutButton /></main>;
 
     const supabase = getSupabaseServerClient();
-    const [heroPhotos, portfolio, { data: products, error }, { data: messages, error: messagesError }] = await Promise.all([
+    const [heroPhotos, portfolio, { data: products, error }, { data: messages, error: messagesError }, { data: reviews, error: reviewsError }] = await Promise.all([
       getHeroPhotos(),
       getPortfolioProjects(),
       supabase.from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false }),
       // shortcut: last 200 only, add paging if the inbox grows past that.
       supabase.from("quote_requests").select("id,name,email,phone,project_type,message,status,created_at").order("created_at", { ascending: false }).limit(200),
+      supabase.from("reviews").select("id,name,order_number,rating,message,status,created_at").order("created_at", { ascending: false }).limit(200),
     ]);
     if (error) console.error("Supabase admin product list failed:", error.code);
     // PGRST205 = table missing: the quote_requests migration has not been run in Supabase yet.
     const messagesTableMissing = messagesError?.code === "PGRST205";
     if (messagesError && !messagesTableMissing) console.error("Supabase admin message list failed:", messagesError.code);
     const unread = messages?.filter((m) => m.status === "new").length ?? 0;
+    const reviewsTableMissing = reviewsError?.code === "PGRST205";
+    if (reviewsError && !reviewsTableMissing) console.error("Supabase admin review list failed:", reviewsError.code);
 
     return (
       <main className="container" style={{ maxWidth: 900, padding: "80px 0" }}>
@@ -51,6 +56,7 @@ export default async function AdminPage() {
         </div>
         <nav aria-label="Secțiuni de administrare" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <a className="btn" href="#mesaje">Mesaje{unread ? ` (${unread} noi)` : ""}</a>
+          <a className="btn" href="#recenzii">Recenzii{reviews?.length ? ` (${reviews.length})` : ""}</a>
           <a className="btn" href="#fundal">Poze de fundal</a>
           <a className="btn" href="#produse">Produse</a>
           <a className="btn" href="#proiecte">Portofoliu</a>
@@ -58,6 +64,10 @@ export default async function AdminPage() {
         <section id="mesaje" style={{ marginTop: 55, scrollMarginTop: 95 }}>
           <h2>Mesaje primite</h2>
           {messagesTableMissing ? <p>Tabela de mesaje nu există încă în Supabase. Rulează migrarea <code>supabase/migrations/20261025000000_initial_schema.sql</code> în Supabase → SQL Editor.</p> : messagesError ? <p>Mesajele nu sunt disponibile momentan.</p> : <AdminMessageList messages={messages ?? []} />}
+        </section>
+        <section id="recenzii" style={{ marginTop: 70, scrollMarginTop: 95 }}>
+          <h2>Recenzii</h2>
+          {reviewsTableMissing ? <p>Tabela de recenzii nu există încă în Supabase. Rulează migrarea <code>supabase/migrations/20261221000000_reviews.sql</code> în Supabase → SQL Editor.</p> : reviewsError ? <p>Recenziile nu sunt disponibile momentan.</p> : <AdminReviewList reviews={(reviews ?? []) as Review[]} />}
         </section>
         <section id="fundal" style={{ marginTop: 70, scrollMarginTop: 95 }}>
           <h2>Poze de fundal (prima pagină)</h2>

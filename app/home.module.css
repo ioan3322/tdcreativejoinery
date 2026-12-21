@@ -35,9 +35,9 @@
 .heroLink { display: inline-flex; gap: 28px; min-height: 48px; align-items: center; padding: 0 17px; border-radius: 3px; background: var(--paper); color: var(--forest); font-size: var(--fs-small); font-weight: 750; transition: background-color .2s ease; }
 .heroLink:hover { background: #f0d2ad; }
 .caption { max-width: 26ch; font-size: var(--fs-small); text-align: right; }
-.intro { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; padding-block: clamp(75px, 12vw, 176px); }
+.intro { display: grid; grid-template-columns: 1fr 1.25fr; align-items: start; gap: 20px; padding-block: clamp(75px, 12vw, 176px); }
 .intro h2, .sectionHeading h2, .inquiry h2 { font-size: var(--fs-heading); line-height: .98; margin: 0; }
-.intro > div > p:first-child { margin-top: 0; }
+.intro > ul { margin-top: 0; }
 .intro div > p { max-width: 48ch; color: var(--muted); line-height: 1.7; margin-block: 22px; }
 .selection { padding-block: clamp(65px, 9vw, 130px); }
 .sectionHeading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
@@ -172,3 +172,35 @@
 :global(.preloader) ~ :global(#continut) .line + .line > span { animation-delay: 920ms; }
 @keyframes line-up { from { transform: translateY(105%); } }
 @media (prefers-reduced-motion: reduce) { .line > span { animation: none !important; } }
+
+/* Latest portfolio projects (from /admin) */
+.latest { padding-block: 0 clamp(65px, 9vw, 130px); }
+.latestGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.latestCard { display: grid; gap: 6px; }
+.latestImage { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 4 / 3; background: var(--mist); margin-bottom: 8px; }
+.latestImage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.latestCard:hover img { transform: scale(1.04); }
+.latestCard h3 { margin: 0; font-size: var(--fs-body); }
+.latestCard p { margin: 0; color: var(--muted); font-size: var(--fs-small); }
+@media (max-width: 700px) { .latestGrid { grid-template-columns: 1fr; } }
+/* Contact details under the inquiry heading */
+.contactLine { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 20px; color: #dfe7e1; font-size: var(--fs-small); font-style: normal; }
+.contactLine a:hover { color: #f0d2ad; text-decoration: underline; text-underline-offset: 4px; }
+
+/* "De ce să lucrezi cu noi": heading left, four reasons in a 2x2 grid, then who we work for */
+.why { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 80px); padding-block: 0 clamp(65px, 9vw, 130px); }
+.why h2 { margin: 0; font-size: var(--fs-heading); line-height: 1.05; }
+.reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(20px, 4vw, 50px); margin: 0; padding: 0; list-style: none; }
+.reasons li, .audiences > div { padding-top: 18px; border-top: 1px solid var(--line); }
+.why h3 { margin: 0 0 8px; font-size: var(--fs-body); }
+.why p { margin: 0; color: var(--muted); line-height: 1.6; }
+.audiences { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 50px); padding: 26px clamp(18px, 3vw, 34px); background: var(--mist); border-radius: 4px; }
+.audiences > div { padding-top: 0; border-top: 0; }
+/* Approved client reviews (Supabase table reviews) */
+.reviews { padding-block: 0 clamp(65px, 9vw, 130px); }
+.reviewsEmpty { margin: 0; max-width: 52ch; color: var(--muted); line-height: 1.7; }
+@media (max-width: 760px) {
+  .why { grid-template-columns: 1fr; }
+  .reasons, .audiences { grid-template-columns: 1fr; }
+  .audiences { grid-column: 1; }
+}

@@ -163,6 +163,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .form-heading { font-size: var(--fs-heading); line-height: 1; margin: 0 0 8px; }
 .quote-form label { display: grid; align-content: start; }
 .quote-form label small { display: inline; }
+.review-form label:has(textarea, select) { grid-column: 1 / -1; }
 .contact-map-section .page-title { font-size: var(--fs-heading); }
 @media (max-width: 1030px) and (min-width: 961px) {
   .site-header-inner { gap: 12px; }
