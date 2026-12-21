@@ -4,23 +4,12 @@ import { contactInfo } from "@/lib/contact";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 import { BodyTooLargeError, readLimitedBody } from "@/lib/request-body";
+import { clientIp, createRateLimiter, siteWideLimitReached } from "@/lib/rate-limit";
 
 type QuotePayload = { name?: unknown; email?: unknown; phone?: unknown; projectType?: unknown; message?: unknown; website?: unknown };
 const isString = (value: unknown): value is string => typeof value === "string";
 
-// shortcut: in-memory, per server instance; move to a shared store (e.g. Upstash/Supabase) if spam gets through.
-const recentByIp = new Map<string, number[]>();
-const rateWindowMs = 10 * 60 * 1000;
-const rateMax = 5;
-function isRateLimited(ip: string) {
-  const now = Date.now();
-  const hits = (recentByIp.get(ip) ?? []).filter((time) => now - time < rateWindowMs);
-  if (hits.length >= rateMax) return true;
-  hits.push(now);
-  recentByIp.set(ip, hits);
-  if (recentByIp.size > 10_000) recentByIp.clear();
-  return false;
-}
+const isRateLimited = createRateLimiter(5, 10 * 60 * 1000);
 
 async function notifyWorkshop(quote: {
   name: string;
@@ -98,8 +87,7 @@ export async function POST(request: Request) {
   if (origin && process.env.APP_ORIGIN && origin !== process.env.APP_ORIGIN) {
     return NextResponse.json({ error: "Originea cererii nu este permisă." }, { status: 403 });
   }
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
-  if (isRateLimited(ip)) {
+  if (isRateLimited(clientIp(request))) {
     return NextResponse.json({ error: "Ai trimis prea multe solicitări. Încearcă din nou peste câteva minute." }, { status: 429 });
   }
 
@@ -131,6 +119,9 @@ export async function POST(request: Request) {
 
   try {
     const supabase = getSupabaseServerClient();
+    if (await siteWideLimitReached(supabase, "quote_requests", 20, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Am primit multe solicitări în ultima oră. Încearcă din nou mai târziu sau sună-ne." }, { status: 429 });
+    }
     const { error } = await supabase.from("quote_requests").insert({
       name,
       email,
