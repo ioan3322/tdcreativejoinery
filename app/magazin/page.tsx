@@ -31,7 +31,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
           <div data-enter>
             <h1 className="page-title">Magazin</h1>
             <p>Mobilier realizat la comandă, cu finisaje și dimensiuni adaptate spațiului tău.</p>
-            <a href="#catalog" className={styles.heroLink}>Explorează catalogul <span aria-hidden="true">↓</span></a>
+            <a href="#catalog" className={styles.heroLink}>Explorează catalogul</a>
           </div>
         </div>
         <EditorialImage className={styles.heroImage} src={coverImage} alt={cover?.title ?? "Bucătărie, imagine de inspirație"} priority sizes="(max-width: 760px) 100vw, 50vw" />

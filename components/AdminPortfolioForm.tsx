@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { maxProjectPhotoBytes, maxProjectPhotos, portfolioCategories, type PortfolioProject } from "@/lib/portfolio";
 
-async function preparePhoto(file: File) {
+export async function preparePhoto(file: File) {
   let image: ImageBitmap;
   try {
     image = await createImageBitmap(file);

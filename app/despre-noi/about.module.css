@@ -1,18 +1,17 @@
 .intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: end; gap: clamp(24px, 6vw, 94px); }
-.intro h1 { max-width: 10ch; font-size: clamp(3.25rem, 6.6vw, 7.2rem); }
+.intro h1 { max-width: 10ch; font-size: var(--fs-display); }
 .intro a { margin-top: 21px; }
 .image { margin: 0; }
 .image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mist); }
-.image figcaption { padding-top: 12px; color: var(--muted); font-size: .78rem; }
+.image figcaption { padding-top: 12px; color: var(--muted); font-size: var(--fs-small); }
 .process { margin-top: clamp(68px, 11vw, 160px); padding-top: 24px; border-top: 1px solid var(--line); }
-.process h2, .film h2 { margin: 0 0 30px; font-size: clamp(2.55rem, 6vw, 6.3rem); line-height: .96; }
+.process h2, .film h2 { margin: 0 0 30px; font-size: var(--fs-display); line-height: .96; }
 .process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 55px); list-style: none; padding: 0; margin: 0 0 34px; }
 .process li { border-top: 1px solid var(--line); padding-block: 18px; }
-.process li span { color: var(--clay); font-size: .76rem; font-weight: 700; }
-.process li h3 { margin: 30px 0 8px; font-size: clamp(2rem, 3.6vw, 3.6rem); line-height: 1; }
+.process li h3 { margin: 30px 0 8px; font-size: var(--fs-heading); line-height: 1; }
 .process li p, .film p { max-width: 44ch; color: var(--muted); line-height: 1.65; }
 .film { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 30px; align-items: end; margin-top: clamp(55px, 9vw, 120px); }
-.film h2 { font-size: clamp(2.3rem, 4vw, 4.5rem); margin-block: 12px; }
+.film h2 { font-size: var(--fs-heading); margin-block: 12px; }
 .film video { display: block; width: 100%; max-height: 65svh; background: var(--ink); grid-column: 1; grid-row: 1; }
 @media (max-width: 760px) {
   .intro, .process ol, .film { grid-template-columns: 1fr; }
@@ -22,10 +21,10 @@
 
 @media (min-width: 1536px) {
   .intro { gap: 62px; }
-  .intro h1 { font-size: 5.2rem; }
+  .intro h1 {  }
   .process { margin-top: 100px; }
-  .process h2 { font-size: 4.65rem; }
-  .process li h3 { font-size: 2.75rem; }
+  .process h2 {  }
+  .process li h3 {  }
   .film { margin-top: 76px; }
-  .film h2 { font-size: 3.45rem; }
+  .film h2 {  }
 }

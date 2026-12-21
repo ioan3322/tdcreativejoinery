@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Checkout() {
   return (
     <main className="container page-space">
-      <Link href="/cos" className="text-link">← Înapoi la coș</Link>
+      <Link href="/cos" className="text-link">Înapoi la coș</Link>
       <section className="checkout-inquiry" data-enter>
         <h1 className="page-title">Date de livrare</h1>
         <div>

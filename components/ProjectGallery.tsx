@@ -60,9 +60,9 @@ export default function ProjectGallery({ photos, title }: { photos: { path: stri
           move(event.key === "ArrowLeft" ? -1 : 1);
         }}>
           <div className={styles.controls}>
-            <button type="button" onClick={() => move(-1)}>← Anterioară</button>
+            <button type="button" onClick={() => move(-1)}>Anterioară</button>
             <p aria-live="polite" aria-label="Fotografia curentă">{index + 1} / {photos.length}</p>
-            <button type="button" onClick={() => move(1)}>Următoare →</button>
+            <button type="button" onClick={() => move(1)}>Următoare</button>
           </div>
           <ul className={styles.thumbnails} aria-label="Alege fotografia">
             {photos.map((item, position) => (

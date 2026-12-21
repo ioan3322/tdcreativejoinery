@@ -31,17 +31,17 @@ export default function SiteHeader() {
           <img className="wordmark-logo" src="/brand/td-creative-joinery.svg" alt="" width="433" height="164" />
         </Link>
         <button type="button" ref={menuButton} className="menu-toggle" onClick={() => setOpen(!open)}
-          aria-expanded={open} aria-controls="site-navigation">{open ? "Închide" : "Meniu"}</button>
+          aria-expanded={open} aria-controls="site-navigation"><span className="menu-icon" data-open={open} aria-hidden="true" />{open ? "Închide" : "Meniu"}</button>
         <nav id="site-navigation" className="site-navigation" data-open={open} aria-label="Navigare principală">
           {links.map(({ href, text }) => (
             <Link key={href} href={href} prefetch={false} onClick={() => setOpen(false)}
               aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}>{text}</Link>
           ))}
-          <Link className="nav-quote" href="/solicita-oferta" onClick={() => setOpen(false)}>Solicită o ofertă <span aria-hidden="true">↗</span></Link>
+          <Link className="nav-quote" href="/solicita-oferta" onClick={() => setOpen(false)}>Solicită o ofertă</Link>
         </nav>
         <div className="header-actions">
           <Link className="cart-link" href="/cos" onClick={() => setOpen(false)}>Coș <CartIndicator /></Link>
-          <Link className="btn dark header-quote" href="/solicita-oferta">Solicită o ofertă <span aria-hidden="true">↗</span></Link>
+          <Link className="btn dark header-quote" href="/solicita-oferta">Solicită o ofertă</Link>
         </div>
       </div>
     </header>
