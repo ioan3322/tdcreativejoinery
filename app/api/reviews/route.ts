@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
 import { BodyTooLargeError, readLimitedBody } from "@/lib/request-body";
-import { clientIp, createRateLimiter } from "@/lib/rate-limit";
+import { clientIp, createRateLimiter, siteWideLimitReached } from "@/lib/rate-limit";
 
 const isRateLimited = createRateLimiter(3, 10 * 60 * 1000);
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
@@ -39,7 +39,14 @@ export async function POST(request: Request) {
   if (message.length < 10 || message.length > 2000) return NextResponse.json({ error: "Scrie o recenzie de cel puțin 10 caractere." }, { status: 400 });
   if (!hasSupabaseServerConfig()) return NextResponse.json({ error: "Formularul nu este activ încă." }, { status: 503 });
 
-  const { error } = await getSupabaseServerClient().from("reviews").insert({ name, order_number: orderNumber, rating, message });
+  const supabase = getSupabaseServerClient();
+  if (await siteWideLimitReached(supabase, "reviews", 10, 60 * 60 * 1000)) {
+    return NextResponse.json({ error: "Am primit multe recenzii în ultima oră. Încearcă din nou mai târziu." }, { status: 429 });
+  }
+  const { count: duplicates } = await supabase.from("reviews").select("id", { count: "exact", head: true }).eq("message", message);
+  if (duplicates) return NextResponse.json({ error: "Această recenzie a fost deja trimisă." }, { status: 409 });
+
+  const { error } = await supabase.from("reviews").insert({ name, order_number: orderNumber, rating, message });
   if (error) {
     console.error("Supabase review insert failed:", error.code);
     return NextResponse.json({ error: "Recenzia nu a putut fi salvată. Încearcă din nou." }, { status: 500 });
