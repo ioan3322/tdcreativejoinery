@@ -7,8 +7,7 @@ export default function QuotePage() {
   return (
     <main className="container page-space quote-layout">
       <div>
-        <p className="eyebrow">Mobilier personalizat</p>
-        <h1 className="page-title">Solicită <em>o ofertă.</em></h1>
+        <h1 className="page-title">Solicită o ofertă.</h1>
         <p className="body-lead">Spune-ne ce tip de mobilier cauți, ce dimensiuni are spațiul și ce materiale sau finisaje ai în vedere. Revenim ca să discutăm detaliile.</p>
       </div>
       <QuoteForm />

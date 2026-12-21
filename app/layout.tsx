@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import Preloader from "@/components/Preloader";
+import ScrollReveal from "@/components/ScrollReveal";
 import { contactInfo } from "@/lib/contact";
 import { homeDescription, homeTitle, siteName, siteUrl } from "@/lib/seo";
 
@@ -18,6 +18,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ro" data-type="service">
       <body>
+        <Preloader />
+        <ScrollReveal />
         <a href="#continut" className="skip-link">Sari la conținut</a>
         <SiteHeader />
         <div id="continut" tabIndex={-1}>{children}</div>

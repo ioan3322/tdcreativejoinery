@@ -21,7 +21,7 @@ export default function ProductCard({ product, catalog = false }: { product: Pro
             {product.price === null ? (
               <>
                 <span>La ofertă</span>
-                <Link href={href} className="catalog-card-details">Vezi detalii <span aria-hidden="true">→</span></Link>
+                <Link href={href} className="catalog-card-details">Vezi detalii</Link>
               </>
             ) : (
               <>
@@ -34,5 +34,5 @@ export default function ProductCard({ product, catalog = false }: { product: Pro
       </article>
     );
   }
-  return <article className="product-card"><Link href={`/magazin/${product.id}`}><div className="product-card-image" style={{ aspectRatio: "1 / 1", background: "var(--mist)" }}><img src={product.image} alt={product.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Link><div style={{ paddingTop: 14 }}><div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}><div><p style={{ margin: 0, fontSize: 15 }}>{product.name}</p><p style={{ margin: "6px 0 0", color: "var(--muted)", fontSize: 12 }}>{product.category}</p></div>{product.price !== null ? <strong style={{ fontSize: 13 }}>{formatPrice(product.price)}</strong> : <span style={{ color: "var(--oak-ink)", fontSize: 12 }}>La ofertă</span>}</div>{product.price !== null && <button onClick={() => add(product)} style={{ marginTop: 14, background: "none", border: 0, borderBottom: "1px solid var(--oak-ink)", padding: "0 0 4px", color: "var(--oak-ink)", cursor: "pointer", fontSize: 11, textTransform: "uppercase", letterSpacing: ".1em" }}>Adaugă în coș</button>}</div></article>;
+  return <article className="product-card"><Link href={`/magazin/${product.id}`}><div className="product-card-image" style={{ aspectRatio: "1 / 1", background: "var(--mist)" }}><img src={product.image} alt={product.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div></Link><div style={{ paddingTop: 14 }}><div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}><div><p style={{ margin: 0, fontSize: "var(--fs-body)" }}>{product.name}</p><p style={{ margin: "6px 0 0", color: "var(--muted)", fontSize: "var(--fs-small)" }}>{product.category}</p></div>{product.price !== null ? <strong style={{ fontSize: "var(--fs-small)" }}>{formatPrice(product.price)}</strong> : <span style={{ color: "var(--oak-ink)", fontSize: "var(--fs-small)" }}>La ofertă</span>}</div>{product.price !== null && <button onClick={() => add(product)} style={{ marginTop: 14, background: "none", border: 0, borderBottom: "1px solid var(--oak-ink)", padding: "0 0 4px", color: "var(--oak-ink)", cursor: "pointer", fontSize: "var(--fs-small)", textTransform: "uppercase", letterSpacing: ".1em" }}>Adaugă în coș</button>}</div></article>;
 }

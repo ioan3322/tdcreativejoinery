@@ -6,6 +6,8 @@ import AdminProductForm from "@/components/AdminProductForm";
 import AdminProductList from "@/components/AdminProductList";
 import AdminLogoutButton from "@/components/AdminLogoutButton";
 import AdminMessageList from "@/components/AdminMessageList";
+import AdminHeroPhotos from "@/components/AdminHeroPhotos";
+import { getHeroPhotos } from "@/lib/hero";
 import { getSupabaseServerClient, hasSupabaseServerConfig } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +30,8 @@ export default async function AdminPage() {
     if (!isAdmin(user)) return <main className="container"><h1>Acces restricționat</h1><p>Acest cont nu are rol de administrator.</p><AdminLogoutButton /></main>;
 
     const supabase = getSupabaseServerClient();
-    const [portfolio, { data: products, error }, { data: messages, error: messagesError }] = await Promise.all([
+    const [heroPhotos, portfolio, { data: products, error }, { data: messages, error: messagesError }] = await Promise.all([
+      getHeroPhotos(),
       getPortfolioProjects(),
       supabase.from("products").select("id,slug,name,category,price,image_url,description,tag").order("created_at", { ascending: false }),
       // shortcut: last 200 only, add paging if the inbox grows past that.
@@ -48,12 +51,17 @@ export default async function AdminPage() {
         </div>
         <nav aria-label="Secțiuni de administrare" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <a className="btn" href="#mesaje">Mesaje{unread ? ` (${unread} noi)` : ""}</a>
+          <a className="btn" href="#fundal">Poze de fundal</a>
           <a className="btn" href="#produse">Produse</a>
           <a className="btn" href="#proiecte">Portofoliu</a>
         </nav>
         <section id="mesaje" style={{ marginTop: 55, scrollMarginTop: 95 }}>
           <h2>Mesaje primite</h2>
           {messagesTableMissing ? <p>Tabela de mesaje nu există încă în Supabase. Rulează migrarea <code>supabase/migrations/20261025000000_initial_schema.sql</code> în Supabase → SQL Editor.</p> : messagesError ? <p>Mesajele nu sunt disponibile momentan.</p> : <AdminMessageList messages={messages ?? []} />}
+        </section>
+        <section id="fundal" style={{ marginTop: 70, scrollMarginTop: 95 }}>
+          <h2>Poze de fundal (prima pagină)</h2>
+          {heroPhotos === null ? <p>Pozele de fundal nu sunt disponibile momentan.</p> : <AdminHeroPhotos photos={heroPhotos} />}
         </section>
         <section id="produse" style={{ marginTop: 70, scrollMarginTop: 95 }}>
           <h2>Gestionează magazinul</h2>

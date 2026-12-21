@@ -42,9 +42,8 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="container page-space">
-      <Link href="/portofoliu#galerie" className="text-link"><span aria-hidden="true">←</span> Portofoliu</Link>
+      <Link href="/portofoliu#galerie" className="text-link">Portofoliu</Link>
       <header className={styles.projectHeader} data-enter>
-        {category && <p className="eyebrow">{category.label}</p>}
         <h1 className="page-title">{project.title}</h1>
       </header>
       {project.photos[0] && (
@@ -77,8 +76,7 @@ export default async function ProjectPage({ params }: Props) {
                     {item.photos[0] ? <EditorialImage src={item.photos[0].url} alt=""
                       sizes="(max-width: 600px) 90vw, (max-width: 1000px) 44vw, 380px" /> : <span>Film de proiect</span>}
                   </div>
-                  <p className="eyebrow">{portfolioCategories.find((category) => category.id === item.category)?.label}</p>
-                  <h3>{item.title} <span aria-hidden="true">↗</span></h3>
+                  <h3>{item.title}</h3>
                 </Link>
               </li>
             ))}

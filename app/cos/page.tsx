@@ -11,11 +11,11 @@ export default function Cart() {
 
   return (
     <main className="container page-space">
-      <h1 className="page-title">Coșul <em>tău.</em></h1>
+      <h1 className="page-title">Coșul tău.</h1>
       {items.length === 0 ? (
         <div className={styles.empty}>
           <p>Coșul tău este gol.</p>
-          <Link className="btn dark" href="/magazin">Explorează magazinul <span aria-hidden="true">→</span></Link>
+          <Link className="btn dark" href="/magazin">Explorează magazinul</Link>
         </div>
       ) : (
         <div className={styles.layout}>
@@ -42,7 +42,7 @@ export default function Cart() {
             <h2>Sumar</h2>
             <div className={styles.subtotal}><span>Subtotal</span><strong>{formatPrice(total)}</strong></div>
             <p>Confirmăm costul livrării odată cu oferta.</p>
-            <Link href="/solicita-oferta" className="btn dark">Solicită o ofertă <span aria-hidden="true">↗</span></Link>
+            <Link href="/solicita-oferta" className="btn dark">Solicită o ofertă</Link>
           </aside>
         </div>
       )}

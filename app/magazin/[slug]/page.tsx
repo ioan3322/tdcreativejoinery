@@ -63,22 +63,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
           },
         ],
       }} />
-      <nav aria-label="Fir de navigare" className="eyebrow">
-        <Link href="/">Acasă</Link> <span aria-hidden="true">/</span>{" "}
-        <Link href="/magazin">Magazin</Link> <span aria-hidden="true">/</span>{" "}
-        <span aria-current="page">{product.name}</span>
-      </nav>
       <div className="product-detail">
         <div className="product-detail-image">
           <EditorialImage src={product.image} alt={product.name} priority sizes="(max-width: 760px) 94vw, 46vw" />
         </div>
         <div style={{ alignSelf: "center" }}>
-          <p className="eyebrow">{product.category}</p>
           <h1 className="product-title">{product.name}</h1>
           <p style={{ color: "var(--muted)", lineHeight: 1.8 }}>{product.description}</p>
           {product.price !== null ? (
             <>
-              <strong style={{ display: "block", fontSize: 22, margin: "28px 0" }}>{formatPrice(product.price)}</strong>
+              <strong style={{ display: "block", fontSize: "var(--fs-body)", margin: "28px 0" }}>{formatPrice(product.price)}</strong>
               <AddToCartButton product={product} />
             </>
           ) : (
@@ -87,7 +81,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <Link className="btn dark" href="/solicita-oferta">Solicită o ofertă</Link>
             </>
           )}
-          <div className="line" style={{ marginTop: 36, paddingTop: 20, color: "var(--muted)", fontSize: 13 }}>
+          <div className="line" style={{ marginTop: 36, paddingTop: 20, color: "var(--muted)", fontSize: "var(--fs-small)" }}>
             Dimensiuni și finisaje personalizabile. Livrarea se confirmă după evaluarea comenzii.
           </div>
         </div>

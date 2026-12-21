@@ -52,7 +52,7 @@ export default function Services() {
               {includes.map((item) => <li key={item}>{item}</li>)}
             </ul>
             <Link className={styles.action} href="/solicita-oferta" aria-describedby={`serviciu-${id}`}>
-              Cere ofertă <span aria-hidden="true">↗</span>
+              Cere ofertă
             </Link>
           </li>
         ))}

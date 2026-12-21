@@ -24,10 +24,9 @@ export default async function About() {
     <main className="container page-space">
       <section className={styles.intro}>
         <div data-enter>
-          <p className="eyebrow">Despre atelier</p>
           <h1 className="page-title">Atelierul, de la schiță la montaj</h1>
           <p className="body-lead">TD Creative Joinery proiectează și realizează mobilier personalizat pentru locuințe și spații comerciale. Lucrăm cu lemn, furnir și finisaje alese în funcție de felul în care va fi folosită fiecare piesă.</p>
-          <Link className="text-link" href="/portofoliu">Explorează portofoliul <span aria-hidden="true">→</span></Link>
+          <Link className="text-link" href="/portofoliu">Explorează portofoliul</Link>
         </div>
         <figure className={styles.image}>
           <EditorialImage src={featured?.photos[0]?.url ?? projects[2].image} alt={featured?.title ?? "Detaliu de interior și mobilier"} priority sizes="(max-width: 760px) 94vw, 46vw" />
@@ -38,9 +37,7 @@ export default async function About() {
       {film?.videoUrl && (
         <section className={styles.film} aria-labelledby="film-title">
           <div>
-            <p className="eyebrow">Dintr-un proiect recent</p>
-            <h2 id="film-title">Lucrurile bune se văd <em>de aproape.</em></h2>
-            <p>Un cadru real din proiectul „{film.title}”.</p>
+            <h2 id="film-title">Lucrurile bune se văd de aproape.</h2>
           </div>
           <video controls playsInline preload="none" poster={film.photos[0]?.url} aria-label={`Film de prezentare — ${film.title}`}><source src={film.videoUrl} /></video>
         </section>
@@ -50,9 +47,9 @@ export default async function About() {
         <Reveal>
           <h2>Cum lucrăm</h2>
           <ol>
-            {steps.map((step, index) => <li key={step.title}><span>0{index + 1} / 03</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+            {steps.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}
           </ol>
-          <Link className="btn dark" href="/solicita-oferta">Discută proiectul <span aria-hidden="true">↗</span></Link>
+          <Link className="btn dark" href="/solicita-oferta">Discută proiectul</Link>
         </Reveal>
       </section>
     </main>
